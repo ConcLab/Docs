@@ -3,7 +3,7 @@
 #slide([Performance of the new algorithm])[
   #set align(center + horizon)
   #set text(size: 1.7em)
-  == How well does this new algorithm perform?
+  == How well does this new algorithm perform? <performance>
 ]
 
 
@@ -15,11 +15,11 @@
   \
 
   - How well it scales under regular allocation patterns
-  
+
   - How well it scales under irregular allocation patterns
-  
+
   - How well it can avoid _false sharing_
-  
+
   - How well it performs under a common real-world workload
 ]
 
@@ -44,9 +44,9 @@
     [
       #figure(
         image("../img/Benchmarks/Threadtest.png"),
-        caption: [_Threadtest_]
+        caption: [_Threadtest_],
       )
-    ]
+    ],
   )
 ]
 

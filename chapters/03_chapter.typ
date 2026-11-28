@@ -1,5 +1,11 @@
 #import "../common/commonSlide.typ": hint, slide
 
+#slide([Freeing blocks])[
+  #set align(center + horizon)
+  #set text(size: 1.7em)
+  == How to free a block? <free>
+]
+
 #slide("Freeing a block (1/9)")[
   #grid(
     columns: (50%, 50%),
@@ -16,17 +22,14 @@
         caption: "Pointer structure",
         image("../img/part3/free-Pointer_struct.drawio.svg"),
       )
-
     ],
     [
-      - While malloc allows to allocate a block, the heap is not an infinite resource
-        - Blocks need to be freed
-        - This is exactly what *free* does
-        - It is the programmer that needs to tell when a block should be freed
-      - The *free* function takes the pointer of an allocated block and returns such block to the proper superblock
-      - Every blocks has an hidden section of 8 bytes containing the address of its superblock
-        - Specifically, the descriptor of such superblock
-        - Allocating function return an address incremented by 8 bytes
+      - *Heap* is *not unlimited*
+        - *Blocks* need to be *freed*
+      - *Free* function takes pointer of allocated block, returning it to its superblock
+      - Every block has *hidden section of 8 bytes*:
+        - Has the address of the *descriptor* of its *superblock*
+        - Malloc return an *address incremented by 8 bytes*
     ],
   )
 ]
@@ -49,7 +52,7 @@
       )
     ],
     [
-      + The descriptor of the superblock is recovered
+      + *Descriptor* of the superblock recovered
     ],
   )
 ]
@@ -72,8 +75,8 @@
       )
     ],
     [
-      + The descriptor of the superblock is recovered
-      + The Anchor of the superblock is copied
+      + *Descriptor* of the superblock recovered
+      + *Anchor* copied
     ],
   )
 ]
@@ -96,10 +99,10 @@
       )
     ],
     [
-      + The descriptor of the superblock is recovered
-      + The Anchor of the superblock is copied
-      + The *first_available_block* (avail) field of the anchor is set with the current block index
-        - The previous value is saved in the block
+      + *Descriptor* of the superblock recovered
+      + *Anchor* copied
+      + *First_available_block* (*avail*) set with current block index
+        - Previous value stored in *freed block*
     ],
   )
 ]
@@ -122,13 +125,13 @@
       )
     ],
     [
-      + The descriptor of the superblock is recovered
-      + The Anchor of the superblock is copied
-      + The *first_available_block* (avail) field of the anchor is set with the current block index
-        - The previous value is saved in the block
-      + State of the superblock is checked:
-        - If *Full* revert to *Partial*
-        - If *Partial*, check if now the superblock is *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
+      + *Descriptor* of the superblock recovered
+      + *Anchor* copied
+      + *First_available_block* (*avail*) set with current block index
+        - Previous value stored in *freed block*
+      + *State* checked:
+        - *Full* reverts to *Partial*
+        - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
     ],
   )
 ]
@@ -151,14 +154,14 @@
       )
     ],
     [
-      + The descriptor of the superblock is recovered
-      + The Anchor of the superblock is copied
-      + The *first_available_block* (avail) field of the anchor is set with the current block index
-        - The previous value is saved in the block
-      + State of the superblock is checked:
-        - If *Full* revert to *Partial*
-        - If *Partial*, check if now the superblock is *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
-      + If the superblock is still *Partial*, increment *number_free_blocks* by one
+      + *Descriptor* of the superblock recovered
+      + *Anchor* copied
+      + *First_available_block* (*avail*) set with current block index
+        - Previous value stored in *freed block*
+      + *State* checked:
+        - *Full* reverts to *Partial*
+        - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
+      + Superblock still *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
     ],
   )
 ]
@@ -181,14 +184,14 @@
       )
     ],
     [
-      + The descriptor of the superblock is recovered
-      + The Anchor of the superblock is copied
-      + The *first_available_block* (avail) field of the anchor is set with the current block index
-        - The previous value is saved in the block
-      + State of the superblock is checked:
-        - If *Full* revert to *Partial*
-        - If *Partial*, check if now the superblock is *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
-      + If the superblock is still *Partial*, increment *number_free_blocks* by one
+      + *Descriptor* of the superblock recovered
+      + *Anchor* copied
+      + *First_available_block* (*avail*) set with current block index
+        - Previous value stored in *freed block*
+      + *State* checked:
+        - *Full* reverts to *Partial*
+        - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
+      + Superblock still *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
       + *CAS*: write the new Anchor
         - If *not successful*, repeat from point 2
     ],
@@ -214,19 +217,19 @@
     ],
     [
       #v(-0.5em)
-      + The descriptor of the superblock is recovered
-      + The Anchor of the superblock is copied
-      + The *first_available_block* (avail) field of the anchor is set with the current block index
-        - The previous value is saved in the block
-      + State of the superblock is checked:
-        - If *Full* revert to *Partial*
-        - If *Partial*, check if now the superblock is *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
-      + If the superblock is still *Partial*, increment *number_free_blocks* by one
+      + *Descriptor* of the superblock recovered
+      + *Anchor* copied
+      + *First_available_block* (*avail*) set with current block index
+        - Previous value stored in *freed block*
+      + *State* checked:
+        - *Full* reverts to *Partial*
+        - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
+      + Superblock still *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
       + *CAS*: write the new Anchor
         - If *not successful*, repeat from point 2
-      + Check the status of the superblock:
-        - If *Empty*, check if it was set as the *Partial* of the heap processor:
-          - *CAS*: set to null and queue the descriptor, if *not successful* remove the descriptor entirely
+      + *Check* new status:
+        - *Empty* $arrow.r$ check *Partial* of the heap processor:
+          - *CAS*: set to *null* and queue the descriptor
     ],
   )
 ]
@@ -249,17 +252,17 @@
     ],
     [
       #set enum(start: 4)
-      + State of the superblock is checked:
-        - If *Full* revert to *Partial*
-        - If *Partial*, check if now the superblock is *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
-      + If the superblock is still *Partial*, increment *number_free_blocks* by one
+      + *State* checked:
+        - *Full* reverts to *Partial*
+        - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
+      + Superblock still *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
       + *CAS*: write the new Anchor
         - If *not successful*, repeat from point 2
-      + Check the status of the superblock:
-        - If *Empty*, check if it was set as the *Partial* of the heap processor:
-          - *CAS*: set to null and queue the descriptor, if *not successful* remove the descriptor entirely
-        - If from *Full* became *Partial*
-          - *CAS*: Try to put the superblock as *Partial* in the *Processor Heap*. Then put the previously registered Partial superblock in the *Partial list*
+      + *Check* new status:
+        - *Empty* $arrow.r$ check *Partial* of the heap processor:
+          - *CAS*: set to *null* and queue the descriptor
+        - *Full* became *Partial*
+          - *CAS*: Put superblock as *Partial* in the *Processor Heap*. Put previous one in *Partial list*
     ],
   )
 ]
@@ -283,10 +286,10 @@
       #v(50%)
     ],
     [
-      - If a superblock is *Empty* after a block is freed, the *CAS* to remove it from the *Partial* field of the Processor Heap may fail
-        - Maybe when the block was allocated it was in the *Partial* slot of the Processor Heap...
-        - ...But later such superblock was moved to the Partial list...
-        - ...Therefore, the partial list may be populated with descriptors of *Empty* superblocks
+      - If superblock *Empty* after block is freed, *CAS* of *Partial* field of the Processor Heap may *fail*
+        - When block was allocated, superblock in *Partial* slot of the Processor Heap...
+        - ...Later moved to *Partial list*...
+        - ...Therefore, Partial list may have *Empty* superblocks
     ],
   )
 ]
@@ -305,18 +308,18 @@
       #v(50%)
       #figure(
         caption: "Partial list problem - Solution",
-        image("../img/part3/free-free_empty_cleaned.drawio.svg", width: 70.5%),
+        image("../img/part3/free-free_empty_cleaned.drawio.svg", width: 90%),
       )
       #v(50%)
     ],
     [
-      - If a superblock is *Empty* after a block is freed, the *CAS* to remove it from the *Partial* field of the Processor Heap may fail
-        - Maybe when the block was allocated it was in the *Partial* slot of the Processor Heap...
-        - ...But later such superblock was moved to the Partial list...
-        - ...Therefore, the partial list may be populated with descriptors of *Empty* superblocks
-      - To solve this issue, when the *CAS* fails, the whole list is searched to remove empty descriptors
-        - Specifically, a maximum of half of the list is of empty descriptors since the function just start dequeuing until it finds empty descriptors
-        - This is to allow the system to be entirely lock-free
+      - If superblock *Empty* after block is freed, *CAS* of *Partial* field of the Processor Heap may *fail*
+        - When block was allocated, superblock in *Partial* slot of the Processor Heap...
+        - ...Later moved to *Partial list*...
+        - ...Therefore, Partial list may have *Empty* superblocks
+      - When the *CAS* fails, whole list scanned to remove empty descriptors
+        - Max *half of list* is is *Empty superblocks*: function dequeuing until it finds empty descriptors
+        - Allow the system to be *lock-free*
     ],
   )
 ]

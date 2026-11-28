@@ -149,19 +149,23 @@
   )
 
   #set text(1.2em)
+  #show link: set text(fill: mainColor)
   #align(left + horizon)[
-    - Introduction
-    - Existing solution
-    - The paper solution
-    - Structures
-    - The allocation alghorithm
-    - The free alghorithm
-    - Performance
-    - Extra...
+    - #link(label("intro"))[Introduction]
+    - #link(label("alloc"))[The allocation algorithm]
+    - #link(label("free"))[Freeing blocks]
+    - #link(label("performance"))[Performance of the new algorithm]
+    - #link(label("extra"))[Additional material]
   ]
 ]
 
-#slide("Introduction to memory allocation (1/x)")[
+#slide([Introduction])[
+  #set align(center + horizon)
+  #set text(size: 1.7em)
+  == Introduction and algorithm structures <intro>
+]
+
+#slide("Introduction to memory allocation (1/8)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => {
@@ -172,20 +176,9 @@
       }
     },
     [
-      - Upon variable definition, a space for the variable is reserved in memory
-        - Specifically, the *Stack* region
-        - Grows from high to lower addresses
-
-      - This works with fixed size variables
-        - Such us *Integers*, *Booleans*, etc.
-
-      - However, sometime the final size is not known _at priori_
-        - Example: a *List* of elements
-
-      - A special region of the memory is available to programmers for *arbitrary* allocation
-        - Specifically, the *Heap* region
-        - Lower to higher addresses
-        - Not directly usable in every programming language
+      - Upon variable definition, a space in memory is reserved
+        - Called the *Stack* region
+        - Grows from *high to lower* addresses
     ],
     [
       #v(50%)
@@ -195,7 +188,98 @@
   )
 ]
 
-#slide("Introduction to memory allocation (2/x)")[
+#slide("Introduction to memory allocation (2/8)")[
+  #grid(
+    columns: (50%, 50%),
+    align: (x, y) => {
+      if (x == 0) {
+        left
+      } else {
+        center + horizon
+      }
+    },
+    [
+      - Upon variable definition, a space in memory is reserved
+        - Called the *Stack* region
+        - Grows from *high to lower* addresses
+
+      - *Optimal* for fixed size variables
+        - *Integers*, *Booleans*, etc.
+
+    ],
+    [
+      #v(50%)
+      #memFig()
+      #v(50%)
+    ],
+  )
+]
+
+#slide("Introduction to memory allocation (3/8)")[
+  #grid(
+    columns: (50%, 50%),
+    align: (x, y) => {
+      if (x == 0) {
+        left
+      } else {
+        center + horizon
+      }
+    },
+    [
+      - Upon variable definition, a space in memory is reserved
+        - Called the *Stack* region
+        - Grows from *high to lower* addresses
+
+      - *Optimal* for fixed size variables
+        - *Integers*, *Booleans*, etc.
+
+      - *Not usable* when size is *unknown*
+        - *List*, *Sets*, etc.
+
+    ],
+    [
+      #v(50%)
+      #memFig()
+      #v(50%)
+    ],
+  )
+]
+
+#slide("Introduction to memory allocation (4/8)")[
+  #grid(
+    columns: (50%, 50%),
+    align: (x, y) => {
+      if (x == 0) {
+        left
+      } else {
+        center + horizon
+      }
+    },
+    [
+      - Upon variable definition, a space in memory is reserved
+        - Called the *Stack* region
+        - Grows from *high to lower* addresses
+
+      - *Optimal* for fixed size variables
+        - *Integers*, *Booleans*, etc.
+
+      - *Not usable* when size is *unknown*
+        - *List*, *Sets*, etc.
+
+      - A special region of the memory is available for *arbitrary* allocations:
+        - Called the *Heap* region
+        - Lower to higher addresses
+        - Not directly usable in every language
+    ],
+    [
+      #v(50%)
+      #memFig()
+      #v(50%)
+    ],
+  )
+]
+
+#slide("Introduction to memory allocation (5/8)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => {
@@ -208,7 +292,8 @@
     [
       - For example, in C, a thread may ask for a portion of the Heap by invoking the *malloc* function
 
-      - *Malloc* reserve the desired portion of the heap and returns a *pointer* (the memory address) of the base of such region
+      - *Malloc* allocate the specified size block from the Heap and returns a *pointer* of the base of such region
+        - A *pointer* is just a variable containing a memory address
 
     ],
     [
@@ -219,7 +304,7 @@
   )
 ]
 
-#slide("Introduction to memory allocation (3/x)")[
+#slide("Introduction to memory allocation (6/8)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => {
@@ -230,12 +315,13 @@
       }
     },
     [
-      - For example, in C, a thread may ask for a portion of the Heap by invoking the *malloc* function
+      - In *C*, the *malloc* function can be used
 
-      - *Malloc* reserve the desired portion of the heap and returns a *pointer* (the memory address) of the base of such region
+      - *Malloc* allocate the specified size block from the Heap and returns a *pointer* of the base of such region
+        - A *pointer* is just a variable containing a memory address
 
-      - For example, if the thread ask for 16 byte of memory, 16 bytes are allocated and, supposing it's the first malloc call of the program, 0x0 is return
-        - Then, the program can navigate for 16 bytes over that base address
+      - Example: thread asks a 16 bytes block, 16 bytes are allocated and, supposing it's the first malloc invocation, 0x0 is returned
+        - 16 bytes from the base address are allocated
     ],
     [
       #v(50%)
@@ -245,7 +331,7 @@
   )
 ]
 
-#slide("Introduction to memory allocation (4/x)")[
+#slide("Introduction to memory allocation (7/8)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => {
@@ -258,13 +344,14 @@
     [
       - For example, in C, a thread may ask for a portion of the Heap by invoking the *malloc* function
 
-      - *Malloc* reserve the desired portion of the heap and returns a *pointer* (the memory address) of the base of such region
+      - *Malloc* allocate the specified size block from the Heap and returns a *pointer* of the base of such region
+        - A *pointer* is just a variable containing a memory address
 
-      - For example, if the thread ask for 16 byte of memory, 16 bytes are allocated and, supposing it's the first malloc call of the program, 0x0 is return
-        - Then, the program can navigate for 16 bytes over that base address
+      - Example: thread asks a 16 bytes block, 16 bytes are allocated and, supposing it's the first malloc invocation, 0x0 is returned
+        - 16 bytes from the base address are allocated
 
-      - If only one thread is executed, no problem arise
-        - Thread use the heap sequentially
+      - *Works* with only *one thread*
+        - Heap allocated sequentially
     ],
     [
       #v(50%)
@@ -274,7 +361,7 @@
   )
 ]
 
-#slide("Introduction to memory allocation (5/x)")[
+#slide("Introduction to memory allocation (8/8)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => {
@@ -287,17 +374,17 @@
     [
       - For example, in C, a thread may ask for a portion of the Heap by invoking the *malloc* function
 
-      - *Malloc* reserve the desired portion of the heap and returns a *pointer* (the memory address) of the base of such region
+      - *Malloc* allocate the specified size block from the Heap and returns a *pointer* of the base of such region
+        - A *pointer* is just a variable containing a memory address
 
-      - For example, if the thread ask for 16 byte of memory, 16 bytes are allocated and, supposing it's the first malloc call of the program, 0x0 is return
-        - Then, the program can navigate for 16 bytes over that base address
+      - Example: thread asks a 16 bytes block, 16 bytes are allocated and, supposing it's the first malloc invocation, 0x0 is returned
+        - 16 bytes from the base address are allocated
 
-      - If only one thread is executed, no problem arise
-        - Thread use the heap sequentially
+      - *Works* with only *one thread*
+        - Heap allocated sequentially
 
-      - If multiple thread are running, problem may arise
-        - *Heap* effectively become a *contended* region
-        - A *special adaptation of malloc* is needed
+      - Multiple thread are running, multiple problems:
+        - *Heap* becomes a *contended* region
     ],
     [
       #v(50%)
@@ -318,8 +405,8 @@
       }
     },
     [
-      - The standard implementation of malloc is, \ in many systems, *not thread-safe*
-        - A _beautiful_ *lock* is acquired upon malloc \
+      - The standard implementation of malloc has, in many systems, a lazy solution
+        - A _beautiful_ *lock* is acquired upon malloc
           invocation
     ],
     [
@@ -339,8 +426,8 @@
       }
     },
     [
-      - The standard implementation of malloc is, \ in many systems, *not thread-safe*
-        - A _beautiful_ *lock* is acquired upon malloc \
+      - The standard implementation of malloc has, in many systems, a lazy solution
+        - A _beautiful_ *lock* is acquired upon malloc
           invocation
     ],
     [
@@ -355,8 +442,8 @@
     [
       #align(center)[*Ptmalloc*]
       - Created by Wolfram Gloger, based on an allocator created by Doug Lea
-      - A better solution than the standard allocator, good results in most of the cases
-        - Specifically, the producer-consumer pattern is problematic
+      - Better solution, however:
+        - Producer-consumer pattern is problematic
         - Memory always returned to the owner (*Blowup problem*)
     ],
     [
@@ -376,8 +463,8 @@
       }
     },
     [
-      - The standard implementation of malloc is, \ in many systems, *not thread-safe*
-        - A _beautiful_ *lock* is acquired upon malloc \
+      - The standard implementation of malloc has, in many systems, a lazy solution
+        - A _beautiful_ *lock* is acquired upon malloc
           invocation
     ],
     [
@@ -392,8 +479,8 @@
     [
       #align(center)[*Ptmalloc*]
       - Created by Wolfram Gloger, based on an allocator created by Doug Lea
-      - A better solution than the standard allocator, good results in most of the cases
-        - Specifically, the producer-consumer pattern is problematic
+      - Better solution, however:
+        - Producer-consumer pattern is problematic
         - Memory always returned to the owner (*Blowup problem*)
     ],
     [
@@ -433,8 +520,8 @@
     [
       #align(center)[*Ptmalloc*]
       - Created by Wolfram Gloger, based on an allocator created by Doug Lea
-      - A better solution than the standard allocator, good results in most of the cases
-        - Specifically, the producer-consumer pattern is problematic
+      - Better solution, however:
+        - Producer-consumer pattern is problematic
         - Memory always returned to the owner (*Blowup problem*)
     ],
     [
@@ -448,32 +535,55 @@
   #align(center)[Despite the differences, a common problem: *both still use locks!*]
 ]
 
-#slide("Goals")[
-  #align(center + horizon)[
+#slide("Goals (1/3)")[
+  The *algorithm* should:
+  #align(top)[
     #grid(
       columns: (40%, 60%),
       inset: 0.5em,
       align: (x, y) => {
         if x == 0 {
-          left + horizon
+          left + top
         } else {
           center + horizon
         }
       },
       [
-        - A more appropriate solutions should avoid locks entirely
-          - but still allowing to be used concurrently...
-          - ...without *deadlocks* and *livelocks*
+        - *Avoid locks*, preserving:
+          - *Concurrent* access
+          - No *deadlocks* and *livelocks*
 
-
-        - Only widely available instructions should be used
-          - like *CAS* or *LL/SC* (the _first_ can be implemented with the _second_)
-
-        - The algorithm should work in a general case, without assumption that would make the function work only in specific cases
       ],
       [
+      ],
+    )
+  ]
+]
 
-        #image("../img/part1/mdi--format-list-bulleted-square.svg", width: 20%)
+#slide("Goals (2/3)")[
+  The *algorithm* should:
+  #align(top)[
+    #grid(
+      columns: (40%, 60%),
+      inset: 0.5em,
+      align: (x, y) => {
+        if x == 0 {
+          left + top
+        } else {
+          center + horizon
+        }
+      },
+      [
+        - *Avoid locks*, preserving:
+          - *Concurrent* access
+          - No *deadlocks* and *livelocks*
+
+
+        - Only widely available instructions
+          - *CAS* or *LL/SC*
+          - the _first_ can be implemented with the _second_
+      ],
+      [
         #hint(
           [
             *Note on LL/SC*
@@ -518,7 +628,78 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (1/y)")[
+#slide("Goals (3/3)")[
+  The *algorithm* should:
+  #align(top)[
+    #grid(
+      columns: (40%, 60%),
+      inset: 0.5em,
+      align: (x, y) => {
+        if x == 0 {
+          left + top
+        } else {
+          center + horizon
+        }
+      },
+      [
+        - *Avoid locks*, preserving:
+          - *Concurrent* access
+          - No *deadlocks* and *livelocks*
+
+
+        - Only widely available instructions
+          - *CAS* or *LL/SC*
+          - the _first_ can be implemented with the _second_
+
+        - No specific assumptions
+          - Works in the *general case*
+      ],
+      [
+        #hint(
+          [
+            *Note on LL/SC*
+            #grid(
+              columns: (50%, 50%),
+              align: (x, y) => {
+                if (y == 0) {
+                  center + horizon
+                } else {
+                  left + top
+                }
+              },
+              [*LL*], [*SC*],
+              [
+                #v(1em)
+                ```
+                func LL(addr) {
+                  flag(addr)=thread_id
+                  return mem[addr]
+                }
+                ```
+              ],
+              [
+                #v(1em)
+                ```
+                func SC(addr,val) {
+                  if(flag(addr)==thread_id) {
+                    mem[addr]=val
+                    flag[addr]=null
+                    return true
+                  }
+                  return false
+                }
+                ```
+              ],
+            )
+          ],
+          txtSize: 1em,
+        )
+      ],
+    )
+  ]
+]
+
+#slide("A Lock-Free Allocator - Structure (1/14)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => {
@@ -529,10 +710,11 @@
       }
     },
     [
+      #set list(spacing: 0.8em)
       - Designed by *Maged M. Michael*
-        - He created, with *Michael L. Scott* the *M&S queue*
-        - Does not use locks
-        - Uses CAS only
+        - *M&S queue* co-author, with *Michael L. Scott*
+        - *No locks*
+        - *CAS* only
     ],
     [
 
@@ -540,7 +722,7 @@
   )
 ]
 
-#slide("A Lock-Free Allocator - Structure (2/y)")[
+#slide("A Lock-Free Allocator - Structure (2/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -552,10 +734,12 @@
         }
       },
       [
-        - Designed by Maged M. Michael
-          - Does not use locks
-          - Uses CAS only
-        - The Heap is divided into *superblocks*
+        #set list(spacing: 0.8em)
+        - Designed by *Maged M. Michael*
+          - *M&S queue* co-author, with *Michael L. Scott*
+          - *No locks*
+          - *CAS* only
+        - Heap divided into *superblocks*
       ],
       [
         #v(50%)
@@ -569,7 +753,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (3/y)")[
+#slide("A Lock-Free Allocator - Structure (3/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -581,13 +765,15 @@
         }
       },
       [
-        - Designed by Maged M. Michael
-          - Does not use locks
-          - Uses CAS only
-        - The Heap is divided into *superblocks*
-        - Each superblock has a descriptor and it is divided into *blocks*
-          - Each block of the same superblock has the same size...
-          - ...But different superblocks may have blocks of a different size
+        #set list(spacing: 0.8em)
+        - Designed by *Maged M. Michael*
+          - *M&S queue* co-author, with *Michael L. Scott*
+          - *No locks*
+          - *CAS* only
+        - Heap divided into *superblocks*
+        - Superblocks have *descriptors* and divided into *blocks*
+          - Each block has the *same* size...
+          - ...*Different* superblocks, *different* size
       ],
       [
         #v(50%)
@@ -601,7 +787,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (4/y)")[
+#slide("A Lock-Free Allocator - Structure (4/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -613,14 +799,16 @@
         }
       },
       [
+        #set list(spacing: 0.8em)
         - Designed by *Maged M. Michael*
-          - Does *not* use locks
-          - Uses CAS only
-        - The Heap is divided into *superblocks*
-        - Each superblock has a descriptor and it is divided into *blocks*
-          - Each block of the same superblock has the same size...
-          - ...But different superblocks may have blocks of a different size
-        - Superblocks are assigned to different *size classes*, based on their *block size*
+          - *M&S queue* co-author, with *Michael L. Scott*
+          - *No locks*
+          - *CAS* only
+        - Heap divided into *superblocks*
+        - Superblocks have *descriptors* and divided into *blocks*
+          - Each block has the *same* size...
+          - ...*Different* superblocks, *different* size
+        - Superblocks assigned to *size classes*, based on *block size*
       ],
       [
         #v(50%)
@@ -634,7 +822,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (5/y)")[
+#slide("A Lock-Free Allocator - Structure (5/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -646,16 +834,18 @@
         }
       },
       [
+        #set list(spacing: 0.8em)
         - Designed by *Maged M. Michael*
-          - Does *not* use locks
-          - Uses CAS only
-        - The Heap is divided into *superblocks*
-        - Each superblock has a descriptor and it is divided into *blocks*
-          - Each block of the same superblock has the same size...
-          - ...But different superblocks may have blocks of a different size
-        - Superblocks are assigned to different *size classes*, based on their *block size*
-        - Each size class groups its superblocks into groups called *processor heaps*
-          - Specifically, as many as the number of processors
+          - *M&S queue* co-author, with *Michael L. Scott*
+          - *No locks*
+          - *CAS* only
+        - Heap divided into *superblocks*
+        - Superblocks have *descriptors* and divided into *blocks*
+          - Each block has the *same* size...
+          - ...*Different* superblocks, *different* size
+        - Superblocks assigned to *size classes*, based on *block size*
+        - Size class groups *superblocks* into *processor heaps*
+          - As many as the *number of processors*
       ],
       [
         #v(50%)
@@ -683,7 +873,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (6/y)")[
+#slide("A Lock-Free Allocator - Structure (6/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -695,17 +885,19 @@
         }
       },
       [
+        #set list(spacing: 0.8em)
         - Designed by *Maged M. Michael*
-          - Does *not* use locks
-          - Uses CAS only
-        - The Heap is divided into *superblocks*
-        - Each superblock has a descriptor and it is divided into *blocks*
-          - Each block of the same superblock has the same size...
-          - ...But different superblocks may have blocks of a different size
-        - Superblocks are assigned to different *size classes*, based on their *block size*
-        - Each size class groups its superblocks into groups called *processor heaps*
-          - Specifically, as many as the number of processors
-        - Each Processor Heap has:
+          - *M&S queue* co-author, with *Michael L. Scott*
+          - *No locks*
+          - *CAS* only
+        - Heap divided into *superblocks*
+        - Superblocks have *descriptors* and divided into *blocks*
+          - Each block has the *same* size...
+          - ...*Different* superblocks, *different* size
+        - Superblocks assigned to *size classes*, based on *block size*
+        - Size class groups *superblocks* into *processor heaps*
+          - As many as the *number of processors*
+        - Each *Processor Heap* has:
           - 0 or 1 *Active superblocks*
           - 0 or 1 *Partial superblocks*
       ],
@@ -743,7 +935,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (7/y)")[
+#slide("A Lock-Free Allocator - Structure (7/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -755,6 +947,7 @@
       }
     },
     [
+      #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
     ],
@@ -764,7 +957,7 @@
   )
 ]
 
-#slide("A Lock-Free Allocator - Structure (8/y)")[
+#slide("A Lock-Free Allocator - Structure (8/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -776,6 +969,7 @@
       }
     },
     [
+      #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
         - *Empty* - all blocks are free;
@@ -786,7 +980,7 @@
   )
 ]
 
-#slide("A Lock-Free Allocator - Structure (9/y)")[
+#slide("A Lock-Free Allocator - Structure (9/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -798,6 +992,7 @@
       }
     },
     [
+      #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
         - *Empty* - all blocks are free;
@@ -810,7 +1005,7 @@
 
 ]
 
-#slide("A Lock-Free Allocator - Structure (10/y)")[
+#slide("A Lock-Free Allocator - Structure (10/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -822,6 +1017,7 @@
       }
     },
     [
+      #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
         - *Empty* - all blocks are free;
@@ -835,7 +1031,7 @@
 
 ]
 
-#slide("A Lock-Free Allocator - Structure (11/y)")[
+#slide("A Lock-Free Allocator - Structure (11/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -847,6 +1043,7 @@
       }
     },
     [
+      #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
         - *Empty* - all blocks are free;
@@ -876,7 +1073,7 @@
   )
 ]
 
-#slide("A Lock-Free Allocator - Structure (12/y)")[
+#slide("A Lock-Free Allocator - Structure (12/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -888,6 +1085,7 @@
         }
       },
       [
+        #set list(spacing: 0.8em)
         *Before continuing, some missing details*:
         - The *Size Class* representation is as expected
       ],
@@ -906,7 +1104,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (13/y)")[
+#slide("A Lock-Free Allocator - Structure (13/14)")[
   #align(center + horizon)[
     #grid(
       columns: (40%, 60%),
@@ -918,11 +1116,13 @@
         }
       },
       [
+        #set list(spacing: 0.8em)
         *Before continuing, some missing details*:
         - The *Size Class* representation is as expected
-        - For the *Processor Heap*, the *Active* superblock has two data:
-          - The pointer to the superblock *descriptor*
-          - A *credits* section, useful for booking. It is always set in such a way that if *n* is the memorized number, *n+1* blocks are available
+        - *Processor Heap*, the *Active* superblock has:
+          - *Pointer* to the superblock *descriptor*
+          - *Credits* section for booking
+            - If *n* is set, *n+1* blocks available
       ],
       [
         #v(50%)
@@ -947,7 +1147,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (14/y)")[
+#slide("A Lock-Free Allocator - Structure (14/14)")[
   #align(center + horizon)[
     #grid(
       columns: (40%, 60%),
@@ -959,17 +1159,19 @@
         }
       },
       [
+        #set list(spacing: 0.8em)
         *Before continuing, some missing details*:
         - The *Size Class* representation is as expected
-        - For the *Processor Heap*, the *Active* superblock has two data:
-          - The pointer to the superblock *descriptor*
-          - A *credits* section, useful for booking. It is always set in such a way that if *n* is the memorized number, *n+1* blocks are available
-        - Superblock *Descriptor* has an *Anchor* with:
-          - The index of the first available block
-          - The total number of remaining free blocks
-          - The state of the superblock
-          - A tag (prevents ABA problem)
-        - The *Descriptor* itself contains the block size instead
+        - *Processor Heap*, the *Active* superblock has:
+          - *Pointer* to the superblock *descriptor*
+          - *Credits* section for booking
+            - If *n* is set, *n+1* blocks available
+        - Superblock *descriptor* has *Anchor*:
+          - *Index* of the first available block (*avail*)
+          - *Amount* of remaining free blocks (*count*)
+          - *State* of the superblock (*state*)
+          - *Tag* (prevents *ABA*)
+        - *Descriptor* contains *block size*
       ],
       [
         #v(50%)

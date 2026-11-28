@@ -5,7 +5,7 @@
 #slide([The Allocation Algorithm])[
   #set align(center + horizon)
   #set text(size: 1.7em)
-  == The Allocation Algorithm
+  == The Allocation Algorithm <alloc>
 ]
 
 #slide([The Allocation Algorithm])[
@@ -41,7 +41,7 @@
         }
       }
       ```
-    ]
+    ],
   )
 ]
 
@@ -53,7 +53,7 @@
 
 #slide([Allocating from the Active Superblock])[
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -72,7 +72,7 @@
           credits: 5,
           active-target: 0,
           active-hl: (),
-          entries: ()
+          entries: (),
         )
       ]
     ]
@@ -88,7 +88,7 @@
       #set text(size: 1.4em)
       #columns(2)[
         - If *credits > 0*, book a block (reduce credits by one)
-        
+
         - If *credits == 0*, the last block can be booked, set the Active to *null*
       ]
     ],
@@ -102,7 +102,7 @@
               credits: 3,
               active-target: 0,
               active-hl: (),
-              entries: ()
+              entries: (),
             )
           ]
 
@@ -112,7 +112,7 @@
               credits: 2,
               active-target: 0,
               active-hl: (0,),
-              entries: ()
+              entries: (),
             )
           ]
         ],
@@ -122,14 +122,14 @@
               credits: 0,
               active-target: 0,
               active-hl: (),
-              entries: ()
+              entries: (),
             )
           ]
           \
           #set text(1.5em)
-           $arrow.t$\
+          $arrow.t$\
           NULL
-        ]
+        ],
       )
     ],
     [
@@ -137,7 +137,7 @@
       #set align(left)
       #set text(size: 1.4em)
       *CAS*: try to write the changes to the *Active*. If *not successful*, repeat step 1
-    ]
+    ],
   )
 ]
 
@@ -145,13 +145,13 @@
 #slide([Allocating from the Active Superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
       #text(size: 1.7em, weight: "bold")[STEP 2: Pop a block and modify the descriptor]\
       #set text(size: 1.4em)
-      
+
       We first copy the anchor
     ],
     [
@@ -205,12 +205,12 @@
 #slide([Allocating from the Active Superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
       #set text(size: 1.4em)
-      
+
       Then
       - get the *next available block* from the superblock
     ],
@@ -242,8 +242,8 @@
                 tag: "112",
               ),
               cells: ("A", "D", "A", "6", "A", "3", "7", "1"),
-                hl-desc: (0,),
-                hl-sb: (5,),
+              hl-desc: (0,),
+              hl-sb: (5,),
             ),
           ),
         )
@@ -255,12 +255,12 @@
 #slide([Allocating from the Active Superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
       #set text(size: 1.4em)
-      
+
       Then
       - get the *next available block* from the superblock
       - update the next available block with the one contained in it
@@ -293,8 +293,8 @@
                 tag: "112",
               ),
               cells: ("A", "D", "A", "6", "A", "A", "7", "1"),
-                hl-desc: (0,),
-                hl-sb: (5,),
+              hl-desc: (0,),
+              hl-sb: (5,),
             ),
           ),
         )
@@ -306,12 +306,12 @@
 #slide([Allocating from the Active Superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
       #set text(size: 1.4em)
-      
+
       Then
       - get the *next available block* from the superblock
       - update the next available block with the one contained in it
@@ -345,8 +345,8 @@
                 tag: "113",
               ),
               cells: ("A", "D", "A", "6", "A", "A", "7", "1"),
-                hl-desc: (3,),
-                hl-sb: (),
+              hl-desc: (3,),
+              hl-sb: (),
             ),
           ),
         )
@@ -358,7 +358,7 @@
 #slide([Allocating from the Active Superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -391,7 +391,7 @@
 #slide([Allocating from the Active Superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -437,8 +437,8 @@
                 tag: "113",
               ),
               cells: ("A", "D", "A", "6", "A", "A", "7", "1"),
-                hl-desc: (),
-                hl-sb: (),
+              hl-desc: (),
+              hl-sb: (),
             ),
           ),
         )
@@ -450,7 +450,7 @@
 #slide([Allocating from the Active Superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -497,8 +497,8 @@
                 tag: "113",
               ),
               cells: ("A", "D", "A", "6", "A", "A", "7", "1"),
-                hl-desc: (),
-                hl-sb: (),
+              hl-desc: (),
+              hl-sb: (),
             ),
           ),
         )
@@ -510,7 +510,7 @@
 #slide([Updating the Active])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -553,7 +553,7 @@
 #slide([Updating the Active])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -595,7 +595,7 @@
 #slide([Updating the Active])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -638,7 +638,7 @@
 #slide([Updating the Active])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (40%, 60%),
     [
       #set align(left)
@@ -685,7 +685,7 @@
 #slide([Updating the Active])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -747,13 +747,13 @@
 #slide([Updating the Active])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
       #set text(size: 1.4em)
       Create another set of copies
-    
+
       `morecredits = 4`
     ],
     [
@@ -814,13 +814,13 @@
 #slide([Updating the Active])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
       #set text(size: 1.4em)
       Return the credits to the count and set the block state to `PARTIAL`
-    
+
       `morecredits = 4`
     ],
     [
@@ -881,7 +881,7 @@
 #slide([Updating the Active])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -891,7 +891,7 @@
       - If it fails, create new copies of the real anchor and
         try again
       - If it succedes, add the superblock to the heap
-    
+
       `morecredits = 4`
     ],
     [
@@ -953,7 +953,7 @@
 #slide([Allocating from the Active Superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (15%, 70%),
     [
       #set align(left)
@@ -982,8 +982,8 @@
                 tag: "113",
               ),
               cells: ("A", "D", "A", "6", "A", "A", "7", "1"),
-                hl-desc: (),
-                hl-sb: (5,),
+              hl-desc: (),
+              hl-sb: (5,),
             ),
           ),
         )
@@ -1001,7 +1001,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (25%, 70%),
     [
       #set align(left)
@@ -1034,7 +1034,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1098,7 +1098,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1163,7 +1163,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1229,7 +1229,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1295,7 +1295,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1361,7 +1361,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1410,8 +1410,8 @@
                 tag: "594",
               ),
               cells: ("A", "D", "A", "6", "A", "3", "7", "1"),
-                hl-desc: (),
-                hl-sb: (),
+              hl-desc: (),
+              hl-sb: (),
             ),
           ),
         )
@@ -1423,7 +1423,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1463,8 +1463,8 @@
                 tag: "594",
               ),
               cells: ("A", "D", "A", "6", "A", "A", "7", "1"),
-                hl-desc: (0,),
-                hl-sb: (5,),
+              hl-desc: (0,),
+              hl-sb: (5,),
             ),
           ),
         )
@@ -1476,7 +1476,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1517,8 +1517,8 @@
                 tag: "595",
               ),
               cells: ("A", "D", "A", "6", "A", "A", "7", "1"),
-                hl-desc: (3,),
-                hl-sb: (),
+              hl-desc: (3,),
+              hl-sb: (),
             ),
           ),
         )
@@ -1530,7 +1530,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (30%, 70%),
     [
       #set align(left)
@@ -1570,8 +1570,8 @@
                 tag: "595",
               ),
               cells: ("A", "D", "A", "6", "A", "A", "7", "1"),
-                hl-desc: (),
-                hl-sb: (),
+              hl-desc: (),
+              hl-sb: (),
             ),
           ),
         )
@@ -1583,7 +1583,7 @@
 #slide([Allocating from a Partial superblock])[
   #set align(center)
   #grid(
-    columns: (100%),
+    columns: 100%,
     rows: (60%, 70%),
     [
       #set align(left)
@@ -1595,7 +1595,7 @@
       `UpdateActive` to either:
       - Install this superblock as active with the remaining credits
       - Set the superblock as Partial again and give it back the credits (as `anchor.count`)
-      
+
       \
       In any case, we return the address of the popped block
       plus the address of the descriptor. // TODO: CHECK IF CORRECT
