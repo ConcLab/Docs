@@ -23,6 +23,7 @@
   #show link: set text(fill: mainColor)
   #v(2em)
   - #link(label("desc"))[Descriptor retrieval optimization]
+  - #link(label("hoard"))[Hoard]
   - #link(label("license"))[License]
 ]
 
@@ -146,6 +147,126 @@
         image("../img/part3/free-DescAvail_Final.drawio.svg", width: 110%),
       )
       #v(50%)
+    ],
+  )
+]
+
+#slide([Hoard])[
+  #set align(center + horizon)
+  #set text(size: 1.7em)
+  == Hoard <hoard>
+]
+
+#slide("Structures (1/x)")[
+  #grid(
+    columns: (50%, 50%),
+    align: (x, y) => if (x == 0) {
+      left
+    } else {
+      center + horizon
+    },
+    [
+      - Structure similar to the *new* allocator:
+        - *Superblocks* grouped into *Processor Heaps*
+        - Each divided into *blocks*, *LIFO* ordered
+        - *Superblocks* are assigned to *Size classes*
+      - *Superblocks* are *never freed*
+        - *New* allocator returns the memory, except for descriptors
+        - *Hoard* never actually free
+      - *Superblocks* are always of the same size (S)
+        - A multiple of the system page size
+      - *Global Heap*
+        - Contains Partial superblocks
+        - Moved when number of free blocks over a threshold
+      - *Each* Processor Heap has metrics:
+        - u#sub("i") $arrow.r$ used memory, allocated blocks
+        - a#sub("i") $arrow.r$ used memory, total
+        - u available also in every superblock
+    ],
+    [
+
+    ],
+  )
+]
+
+#slide("Allocation (1/y)")[
+  #grid(
+    columns: (50%, 50%),
+    align: (x, y) => if (x == 1) {
+      left
+    } else {
+      center + horizon
+    },
+    [
+
+    ],
+    [
+      - If *size > superblock_size/2*
+        - Allocate from *free Heap* directly
+      - Otherwise:
+        + Get the *processor_heap_index* (hash *thread_id*)
+        + Acquire lock of *processor_heap_index*
+        + Check for *free blocks* in the superblocks
+          - If *not*, grab a *superblock from* the *global Heap*
+          - *Update* u#sub("i") += grabbed_superblock.u#sub("i")
+          - *Update* a#sub("i") += grabbed_superblock.a#sub("i")
+        + *Mark* the block as *allocated*
+          - *Update* u#sub("i") += block_size
+          - *Update* u of the superblock
+        + *Free* the lock
+        + *Return* a *pointer* to the block
+          - A section is reserved for the superblock pointer
+    ],
+  )
+]
+
+#slide("Free (1/z)")[
+  #grid(
+    columns: (50%, 50%),
+    align: (x, y) => if (x == 0) {
+      left
+    } else {
+      center + horizon
+    },
+    [
+      - If *size > superblock_size/2*
+        - Return to the free Heap
+      - Otherwise:
+        + *Recover* the *superblock*
+        + *Acquire* lock of *processor_heap_index*
+        + *Deallocate* block
+          - *Update* u#sub("i") -= block_size
+          - *Update* u of the superblock
+        + *Check* if superblock needs to go on global Heap
+          - If already there. ignore
+        + *Free* the lock
+    ],
+    [
+
+    ],
+  )
+]
+
+#slide("Problems (1/q)")[
+  #grid(
+    columns: (50%, 50%),
+    align: (x, y) => if (x == 1) {
+      left
+    } else {
+      center + horizon
+    },
+    [
+
+    ],
+    [
+      - *Producer-Consumer* still problematic
+        - One thread allocate (producer)
+        - Other threads free (consumer)
+      - *Free* needs *lock* of *Processor Heap*
+      - *But* also malloc *locks* the same *Processor Heap*
+      - The *new* allocator does *not* use *locks*
+        - Works on the descriptor, not on the Processor Heap
+        - More concurrent that Hoard
     ],
   )
 ]

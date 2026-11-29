@@ -284,14 +284,20 @@
 
 #slide("A small note regarding freed superblocks (1/2)")[
   #grid(
-    columns: (65%, 35%),
+    columns: (35%, 65%),
     align: (x, y) => {
-      if (x == 1) {
+      if (x == 0) {
         left + top
       } else {
         center + horizon
       }
     },
+    [
+      - If superblock *Empty* after block is freed, *CAS* of *Partial* field of the Processor Heap may *fail*
+        - When block was allocated, superblock in *Partial* slot of the Processor Heap...
+        - ...Later moved to *Partial list*...
+        - ...Therefore, Partial list may have *Empty* superblocks
+    ],
     [
       #v(50%)
       #figure(
@@ -300,33 +306,19 @@
       )
       #v(50%)
     ],
-    [
-      - If superblock *Empty* after block is freed, *CAS* of *Partial* field of the Processor Heap may *fail*
-        - When block was allocated, superblock in *Partial* slot of the Processor Heap...
-        - ...Later moved to *Partial list*...
-        - ...Therefore, Partial list may have *Empty* superblocks
-    ],
   )
 ]
 
 #slide("A small note regarding freed superblocks (2/2)")[
   #grid(
-    columns: (65%, 35%),
+    columns: (35%, 65%),
     align: (x, y) => {
-      if (x == 1) {
+      if (x == 0) {
         left + top
       } else {
         center + horizon
       }
     },
-    [
-      #v(50%)
-      #figure(
-        caption: "Partial list problem - Solution",
-        image("../img/part3/free-free_empty_cleaned.drawio.svg", width: 90%),
-      )
-      #v(50%)
-    ],
     [
       - If superblock *Empty* after block is freed, *CAS* of *Partial* field of the Processor Heap may *fail*
         - When block was allocated, superblock in *Partial* slot of the Processor Heap...
@@ -335,6 +327,14 @@
       - When the *CAS* fails, whole list scanned to remove empty descriptors
         - Max *half of list* is is *Empty superblocks*: function dequeuing until it finds empty descriptors
         - Allow the system to be *lock-free*
+    ],
+    [
+      #v(50%)
+      #figure(
+        caption: "Partial list problem - Solution",
+        image("../img/part3/free-free_empty_cleaned.drawio.svg", width: 90%),
+      )
+      #v(50%)
     ],
   )
 ]

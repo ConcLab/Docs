@@ -177,7 +177,7 @@
         #text(size: 1em)[
           #show link: set text(fill: blue, weight: "bold")
           You can download a copy of this presentation at
-          #link("https://github.com/ConcLab/Docs/releases/")
+          #link("https://github.com/ConcLab/Docs/releases/v1.0")
         ]
       ],
     )
