@@ -7,4 +7,6 @@
 #include "chapters/02_chapter.typ"
 #include "chapters/03_chapter.typ"
 #include "chapters/04_chapter.typ"
+
+// Additional materials
 #include "chapters/05_chapter.typ"

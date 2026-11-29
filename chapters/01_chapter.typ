@@ -1,6 +1,7 @@
 #import "../common/common.typ": mainColor
 #import "../common/commonSlide.typ": hint, slide
 #import "@preview/dtree:0.1.1": dtree
+#import "@preview/zebra:0.1.0": qrcode
 
 #let fillColor = green
 
@@ -141,28 +142,53 @@
 
 #slide("Overview")[
   #set list(
-    marker: [
-      #v(-0.3em)
-      #image("../img/part1/icon-park-outline--chip.svg", width: 1.3em)
-    ],
+    marker: (
+      [
+        #v(-0.3em)
+        #image("../img/part1/icon-park-outline--chip.svg", width: 1.3em)
+      ],
+    ),
     marker-align: left + horizon,
   )
 
   #set text(1.2em)
   #show link: set text(fill: mainColor)
-  #align(left + horizon)[
-    - #link(label("intro"))[Introduction]
-    - #link(label("alloc"))[The allocation algorithm]
-    - #link(label("free"))[Freeing blocks]
-    - #link(label("performance"))[Performance of the new algorithm]
-    - #link(label("extra"))[Additional material]
+
+  #align(horizon)[
+    #grid(
+      columns: (50%, 50%),
+      align: (x, y) => {
+        if (x == 0) {
+          left
+        } else {
+          center + horizon
+        }
+      },
+      [
+        - #link(label("intro"))[Introduction]
+        - #link(label("struct"))[Alghorithm structures]
+        - #link(label("alloc"))[The allocation algorithm]
+        - #link(label("free"))[Freeing blocks]
+        - #link(label("performance"))[Performance of the new algorithm]
+        - #link(label("extra"))[Additional material]
+      ],
+      [
+        #qrcode("https://github.com/ConcLab/Docs/releases/download/v1.0/presentation.pdf", width: 6.5em)
+        #text(size: 1em)[
+          #show link: set text(fill: blue, weight: "bold")
+          You can download a copy of this presentation at
+          #link("https://github.com/ConcLab/Docs/releases/")
+        ]
+      ],
+    )
+
   ]
 ]
 
 #slide([Introduction])[
   #set align(center + horizon)
   #set text(size: 1.7em)
-  == Introduction and algorithm structures <intro>
+  == Introduction <intro>
 ]
 
 #slide("Introduction to memory allocation (1/8)")[
@@ -176,6 +202,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       - Upon variable definition, a space in memory is reserved
         - Called the *Stack* region
         - Grows from *high to lower* addresses
@@ -199,6 +226,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       - Upon variable definition, a space in memory is reserved
         - Called the *Stack* region
         - Grows from *high to lower* addresses
@@ -226,6 +254,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       - Upon variable definition, a space in memory is reserved
         - Called the *Stack* region
         - Grows from *high to lower* addresses
@@ -256,6 +285,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       - Upon variable definition, a space in memory is reserved
         - Called the *Stack* region
         - Grows from *high to lower* addresses
@@ -290,6 +320,7 @@
       }
     },
     [
+      #set text(size: 1.054em)
       - For example, in C, a thread may ask for a portion of the Heap by invoking the *malloc* function
 
       - *Malloc* allocate the specified size block from the Heap and returns a *pointer* of the base of such region
@@ -315,6 +346,7 @@
       }
     },
     [
+      #set text(size: 1.054em)
       - In *C*, the *malloc* function can be used
 
       - *Malloc* allocate the specified size block from the Heap and returns a *pointer* of the base of such region
@@ -342,6 +374,7 @@
       }
     },
     [
+      #set text(size: 1.054em)
       - For example, in C, a thread may ask for a portion of the Heap by invoking the *malloc* function
 
       - *Malloc* allocate the specified size block from the Heap and returns a *pointer* of the base of such region
@@ -372,6 +405,7 @@
       }
     },
     [
+      #set text(size: 1.054em)
       - For example, in C, a thread may ask for a portion of the Heap by invoking the *malloc* function
 
       - *Malloc* allocate the specified size block from the Heap and returns a *pointer* of the base of such region
@@ -405,6 +439,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       - The standard implementation of malloc has, in many systems, a lazy solution
         - A _beautiful_ *lock* is acquired upon malloc
           invocation
@@ -426,6 +461,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       - The standard implementation of malloc has, in many systems, a lazy solution
         - A _beautiful_ *lock* is acquired upon malloc
           invocation
@@ -435,6 +471,7 @@
     ],
   )
 
+  #set text(size: 1.1em)
   #align(center)[*Two alternative were available*]
   #grid(
     columns: (50%, 50%),
@@ -463,6 +500,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       - The standard implementation of malloc has, in many systems, a lazy solution
         - A _beautiful_ *lock* is acquired upon malloc
           invocation
@@ -472,6 +510,7 @@
     ],
   )
 
+  #set text(size: 1.1em)
   #align(center)[*Two alternative were available*]
   #grid(
     columns: (50%, 50%),
@@ -504,6 +543,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       - The standard implementation of malloc is, \ in many systems, *not thread-safe*
         - A _beautiful_ *lock* is acquired upon malloc \
           invocation
@@ -512,7 +552,7 @@
       #image("../img/part1/mdi--lock.svg", width: 20%)
     ],
   )
-
+  #set text(size: 1.1em)
   #align(center)[*Two alternative were available*]
   #grid(
     columns: (50%, 50%),
@@ -536,7 +576,7 @@
 ]
 
 #slide("Goals (1/3)")[
-  The *algorithm* should:
+  #text(size: 1.1em)[The *algorithm* should:]
   #align(top)[
     #grid(
       columns: (40%, 60%),
@@ -549,10 +589,10 @@
         }
       },
       [
+        #set text(size: 1.1em)
         - *Avoid locks*, preserving:
           - *Concurrent* access
           - No *deadlocks* and *livelocks*
-
       ],
       [
       ],
@@ -561,7 +601,7 @@
 ]
 
 #slide("Goals (2/3)")[
-  The *algorithm* should:
+  #text(size: 1.1em)[The *algorithm* should:]
   #align(top)[
     #grid(
       columns: (40%, 60%),
@@ -574,6 +614,7 @@
         }
       },
       [
+        #set text(size: 1.1em)
         - *Avoid locks*, preserving:
           - *Concurrent* access
           - No *deadlocks* and *livelocks*
@@ -629,7 +670,7 @@
 ]
 
 #slide("Goals (3/3)")[
-  The *algorithm* should:
+  #text(size: 1.1em)[The *algorithm* should:]
   #align(top)[
     #grid(
       columns: (40%, 60%),
@@ -642,6 +683,7 @@
         }
       },
       [
+        #set text(size: 1.1em)
         - *Avoid locks*, preserving:
           - *Concurrent* access
           - No *deadlocks* and *livelocks*
@@ -699,7 +741,13 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (1/14)")[
+#slide([Algorithm structures])[
+  #set align(center + horizon)
+  #set text(size: 1.7em)
+  == Algorithm structures <struct>
+]
+
+#slide("A Lock-Free Allocator - Structures (1/14)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => {
@@ -710,7 +758,8 @@
       }
     },
     [
-      #set list(spacing: 0.8em)
+      #set text(size: 1.06em)
+      #set list(spacing: 0.7em)
       - Designed by *Maged M. Michael*
         - *M&S queue* co-author, with *Michael L. Scott*
         - *No locks*
@@ -722,7 +771,7 @@
   )
 ]
 
-#slide("A Lock-Free Allocator - Structure (2/14)")[
+#slide("A Lock-Free Allocator - Structures (2/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -734,7 +783,8 @@
         }
       },
       [
-        #set list(spacing: 0.8em)
+        #set text(size: 1.06em)
+        #set list(spacing: 0.7em)
         - Designed by *Maged M. Michael*
           - *M&S queue* co-author, with *Michael L. Scott*
           - *No locks*
@@ -753,7 +803,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (3/14)")[
+#slide("A Lock-Free Allocator - Structures (3/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -765,7 +815,8 @@
         }
       },
       [
-        #set list(spacing: 0.8em)
+        #set text(size: 1.06em)
+        #set list(spacing: 0.7em)
         - Designed by *Maged M. Michael*
           - *M&S queue* co-author, with *Michael L. Scott*
           - *No locks*
@@ -787,7 +838,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (4/14)")[
+#slide("A Lock-Free Allocator - Structures (4/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -799,7 +850,8 @@
         }
       },
       [
-        #set list(spacing: 0.8em)
+        #set text(size: 1.06em)
+        #set list(spacing: 0.7em)
         - Designed by *Maged M. Michael*
           - *M&S queue* co-author, with *Michael L. Scott*
           - *No locks*
@@ -822,7 +874,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (5/14)")[
+#slide("A Lock-Free Allocator - Structures (5/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -834,7 +886,8 @@
         }
       },
       [
-        #set list(spacing: 0.8em)
+        #set text(size: 1.06em)
+        #set list(spacing: 0.7em)
         - Designed by *Maged M. Michael*
           - *M&S queue* co-author, with *Michael L. Scott*
           - *No locks*
@@ -873,7 +926,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (6/14)")[
+#slide("A Lock-Free Allocator - Structures (6/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -885,7 +938,8 @@
         }
       },
       [
-        #set list(spacing: 0.8em)
+        #set text(size: 1.06em)
+        #set list(spacing: 0.7em)
         - Designed by *Maged M. Michael*
           - *M&S queue* co-author, with *Michael L. Scott*
           - *No locks*
@@ -935,7 +989,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (7/14)")[
+#slide("A Lock-Free Allocator - Structures (7/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -947,6 +1001,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
@@ -957,7 +1012,7 @@
   )
 ]
 
-#slide("A Lock-Free Allocator - Structure (8/14)")[
+#slide("A Lock-Free Allocator - Structures (8/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -969,6 +1024,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
@@ -980,7 +1036,7 @@
   )
 ]
 
-#slide("A Lock-Free Allocator - Structure (9/14)")[
+#slide("A Lock-Free Allocator - Structures (9/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -992,6 +1048,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
@@ -1005,7 +1062,7 @@
 
 ]
 
-#slide("A Lock-Free Allocator - Structure (10/14)")[
+#slide("A Lock-Free Allocator - Structures (10/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -1017,6 +1074,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
@@ -1031,7 +1089,7 @@
 
 ]
 
-#slide("A Lock-Free Allocator - Structure (11/14)")[
+#slide("A Lock-Free Allocator - Structures (11/14)")[
   #grid(
     columns: (50%, 50%),
     inset: 0.2em,
@@ -1043,6 +1101,7 @@
       }
     },
     [
+      #set text(size: 1.1em)
       #set list(spacing: 0.8em)
       - As mentioned, a *superblock* may be:
         - *Full* - all blocks are allocated;
@@ -1073,7 +1132,7 @@
   )
 ]
 
-#slide("A Lock-Free Allocator - Structure (12/14)")[
+#slide("A Lock-Free Allocator - Structures (12/14)")[
   #align(center + horizon)[
     #grid(
       columns: (50%, 50%),
@@ -1085,7 +1144,8 @@
         }
       },
       [
-        #set list(spacing: 0.8em)
+        #set text(size: 1.05em)
+        #set list(spacing: 0.7em)
         *Before continuing, some missing details*:
         - The *Size Class* representation is as expected
       ],
@@ -1104,7 +1164,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (13/14)")[
+#slide("A Lock-Free Allocator - Structures (13/14)")[
   #align(center + horizon)[
     #grid(
       columns: (40%, 60%),
@@ -1116,13 +1176,14 @@
         }
       },
       [
-        #set list(spacing: 0.8em)
+        #set text(size: 1.05em)
+        #set list(spacing: 0.7em)
         *Before continuing, some missing details*:
         - The *Size Class* representation is as expected
         - *Processor Heap*, the *Active* superblock has:
           - *Pointer* to the superblock *descriptor*
           - *Credits* section for booking
-            - If *n* is set, *n+1* blocks available
+            - If *n* is set, *n+1* blocks available // give example: 0 has to be valid
       ],
       [
         #v(50%)
@@ -1147,7 +1208,7 @@
   ]
 ]
 
-#slide("A Lock-Free Allocator - Structure (14/14)")[
+#slide("A Lock-Free Allocator - Structures (14/14)")[
   #align(center + horizon)[
     #grid(
       columns: (40%, 60%),
@@ -1159,13 +1220,14 @@
         }
       },
       [
-        #set list(spacing: 0.8em)
+        #set text(size: 1.05em)
+        #set list(spacing: 0.7em)
         *Before continuing, some missing details*:
         - The *Size Class* representation is as expected
         - *Processor Heap*, the *Active* superblock has:
           - *Pointer* to the superblock *descriptor*
           - *Credits* section for booking
-            - If *n* is set, *n+1* blocks available
+            - If *n* is set, *n+1* blocks available // give example: 0 has to be valid
         - Superblock *descriptor* has *Anchor*:
           - *Index* of the first available block (*avail*)
           - *Amount* of remaining free blocks (*count*)

@@ -8,19 +8,31 @@
 
 
 #slide([Performance of the new algorithm])[
-  #set align(left)
-  #set text(size: 1.7em)
-  We want to see how well it does in different circumstances:
-  #set text(size: 0.9em)
-  \
 
-  - How well it scales under regular allocation patterns
+  #set text(size: 1.2em)
+  We want to see how well it does in different \ circumstances:
+  #grid(
+    columns: (50%, 50%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      - How well it scales under regular allocation patterns
 
-  - How well it scales under irregular allocation patterns
+      - How well it scales under irregular allocation patterns
 
-  - How well it can avoid _false sharing_
+      - How well it can avoid _false sharing_
 
-  - How well it performs under a common real-world workload
+      - How well it performs under a common real-world workload
+    ],
+    [
+      #image("../img/part1/mdi--format-list-bulleted-square.svg", width: 40%)
+    ],
+  )
 ]
 
 
