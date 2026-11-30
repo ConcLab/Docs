@@ -30,6 +30,7 @@
     },
     [
       - #link(label("desc"))[Descriptor retrieval optimization]
+      - #link(label("ptmalloc"))[ptmalloc]
       - #link(label("hoard"))[Hoard]
       - #link(label("license"))[License]
     ],
@@ -166,13 +167,393 @@
   )
 ]
 
+#slide([ptmalloc])[
+  #set align(center + horizon)
+  #set text(size: 1.7em)
+  == ptmalloc <ptmalloc>
+]
+
+#slide("ptmalloc structures (1/3)")[
+  #grid(
+    columns: (40%, 60%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #set text(size: 1.1em)
+      - Heap memory divided into *Arenas*
+    ],
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc structures - Arenas",
+        image("../img/part5/ptmalloc-Arena.drawio.svg"),
+      )
+      #v(50%)
+    ],
+  )
+]
+
+#slide("ptmalloc structures (2/3)")[
+  #grid(
+    columns: (40%, 60%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #set text(size: 1.1em)
+      - Heap memory divided into *Arenas*
+      - Each *Arena* has:
+        - *Lock* - Called Mutex
+        - *Bins* - Information about blocks (size, etc.)
+        - *Heaps* - Contains the blocks
+      - *Blocks* are called *Chunks*
+      - *Main list* of *Arenas* is present
+    ],
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc structures - Arena attributes",
+        image("../img/part5/ptmalloc-Arena-attrib.drawio.svg"),
+      )
+      #v(50%)
+    ],
+  )
+]
+
+#slide("ptmalloc structures (3/3)")[
+  #grid(
+    columns: (40%, 60%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #set text(size: 1.1em)
+      - Heap memory divided into *Arenas*
+      - Each *Arena* has:
+        - *Lock* - Called Mutex
+        - *Bins* - Information about blocks (size, etc.)
+        - *Heaps* - Contains the blocks
+      - *Blocks* are called *Chunks*
+      - *Main list* of *Arenas* is present
+      - *Threads* have *TSD* field (_Thread Specific Data_)
+        - *Store* the last used Arena
+        - *Improves* locality
+    ],
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc structures - Thread TSD",
+        image("../img/part5/ptmalloc-tsd.drawio.svg"),
+      )
+      #v(50%)
+    ],
+  )
+]
+
+#slide("ptmalloc allocation (1/5)")[
+  #grid(
+    columns: (60%, 40%),
+    align: (x, y) => {
+      if (x == 1) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc allocation - Fining an Arena",
+        image("../img/part5/ptmalloc-unlocked-arena.drawio.svg"),
+      )
+      #v(50%)
+    ],
+    [
+      #set text(size: 1.1em)
+      - Find a *unlocked* Arena
+        - First check *TSD*
+        - If *not found*, *create* one
+    ],
+  )
+]
+
+#slide("ptmalloc allocation (2/5)")[
+  #grid(
+    columns: (60%, 40%),
+    align: (x, y) => {
+      if (x == 1) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc allocation - Acquiring lock",
+        image("../img/part5/ptmalloc-lock.drawio.svg"),
+      )
+      #v(50%)
+    ],
+    [
+      #set text(size: 1.1em)
+      - Find a *unlocked* Arena
+        - First check *TSD*
+        - If *not found*, *create* one
+      - *Acquire lock*
+    ],
+  )
+]
+#slide("ptmalloc allocation (3/5)")[
+  #grid(
+    columns: (60%, 40%),
+    align: (x, y) => {
+      if (x == 1) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc allocation - Allocating a chunk",
+        image("../img/part5/ptmalloc-allocate.drawio.svg"),
+      )
+      #v(50%)
+    ],
+    [
+      #set text(size: 1.1em)
+      - Find a *unlocked* Arena
+        - First check *TSD*
+        - If *not found*, *create* one
+      - *Acquire lock*
+      - *Reserve* a *chunk*
+    ],
+  )
+]
+#slide("ptmalloc allocation (4/5)")[
+  #grid(
+    columns: (60%, 40%),
+    align: (x, y) => {
+      if (x == 1) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc allocation - Releasing lock",
+        image("../img/part5/ptmalloc-release.drawio.svg"),
+      )
+      #v(50%)
+    ],
+    [
+      #set text(size: 1.1em)
+      - Find a *unlocked* Arena
+        - First check *TSD*
+        - If *not found*, *create* one
+      - *Acquire lock*
+      - *Reserve* a *chunk*
+      - *Release lock*
+    ],
+  )
+]
+#slide("ptmalloc allocation (5/5)")[
+  #grid(
+    columns: (60%, 40%),
+    align: (x, y) => {
+      if (x == 1) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc allocation - Releasing lock",
+        image("../img/part5/ptmalloc-release.drawio.svg"),
+      )
+      #v(50%)
+    ],
+    [
+      #set text(size: 1.1em)
+      - Find a *unlocked* Arena
+        - First check *TSD*
+        - If *not found*, *create* one
+      - *Acquire lock*
+      - *Reserve* a *chunk*
+      - *Release lock*
+      - *Return* the address
+      - In reality, procedure more complex
+        - ptmalloc is based on another _sequential_ allocator, *dlmalloc*
+    ],
+  )
+]
+
+#slide("ptmalloc free (1/z)")[
+  #grid(
+    columns: (40%, 60%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #set text(size: 1.1em)
+      - Locate the *Arena* of the block
+    ],
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc free - Locating Arena",
+        image("../img/part5/ptmalloc-free-arena.drawio.svg"),
+      )
+      #v(50%)
+    ],
+  )
+]
+
+#slide("ptmalloc free (2/4)")[
+  #grid(
+    columns: (40%, 60%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #set text(size: 1.1em)
+      - Locate the *Arena* of the block
+      - *Acquire lock*
+    ],
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc free - Acquiring lock",
+        image("../img/part5/ptmalloc-free-acquire-lock.drawio.svg"),
+      )
+      #v(50%)
+    ],
+  )
+]
+
+#slide("ptmalloc free (3/4)")[
+  #grid(
+    columns: (40%, 60%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #set text(size: 1.1em)
+      - Locate the *Arena* of the block
+      - *Acquire lock*
+      - *Release* the *chunk*
+    ],
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc free - Deallocating chunk",
+        image("../img/part5/ptmalloc-free-deallocate.drawio.svg"),
+      )
+      #v(50%)
+    ],
+  )
+]
+
+#slide("ptmalloc free (4/4)")[
+  #grid(
+    columns: (40%, 60%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #set text(size: 1.1em)
+      - Locate the *Arena* of the block
+      - *Acquire lock*
+      - *Release* the *chunk*
+      - *Release lock*
+      - In reality, procedure more complex
+        - ptmalloc is based on another _sequential_ allocator, *dlmalloc*
+    ],
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc free - Releasing lock",
+        image("../img/part5/ptmalloc-free-release-lock.drawio.svg"),
+      )
+      #v(50%)
+    ],
+  )
+]
+
+
+#slide("Problems")[
+  #grid(
+    columns: (60%, 40%),
+    align: (x, y) => {
+      if (x == 1) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      #v(50%)
+      #figure(
+        caption: "ptmalloc structures - Arena attributes",
+        image("../img/part5/ptmalloc-Arena-attrib.drawio.svg"),
+      )
+      #v(50%)
+    ],
+    [
+      #set text(size: 1.1em)
+      - *Producer-Consumer* is problematic:
+      - One thread allocate (producer)
+      - Other threads free (consumer)
+      - The *consumer* frees on the *producer* Arena
+        - Needs to *acquire lock*
+        - Producer uses *multiple Arenas* to allocate
+        - If all locked, starts *new allocations* $arrow.r$ *Blowup*
+    ],
+  )
+]
+
 #slide([Hoard])[
   #set align(center + horizon)
   #set text(size: 1.7em)
   == Hoard <hoard>
 ]
 
-#slide("Structures (1/5)")[
+#slide("Hoard structures (1/5)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => if (x == 0) {
@@ -201,7 +582,7 @@
   )
 ]
 
-#slide("Structures (2/5)")[
+#slide("Hoard structures (2/5)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => if (x == 0) {
@@ -229,7 +610,6 @@
             *Note on system page size* \
             Memory is divided in various sections, the *pages*, to easily find required information
           ]
-
         ],
         txtSize: 1em,
       )
@@ -238,7 +618,7 @@
   )
 ]
 
-#slide("Structures (3/5)")[
+#slide("Hoard structures (3/5)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => if (x == 0) {
@@ -272,7 +652,7 @@
   )
 ]
 
-#slide("Structures (4/5)")[
+#slide("Hoard structures (4/5)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => if (x == 0) {
@@ -309,7 +689,7 @@
   )
 ]
 
-#slide("Structures (5/5)")[
+#slide("Hoard structures (5/5)")[
   #grid(
     columns: (50%, 50%),
     align: (x, y) => if (x == 0) {
@@ -347,7 +727,7 @@
   )
 ]
 
-#slide("Allocation (1/7)")[
+#slide("Hoard allocation (1/7)")[
   #grid(
     columns: (55%, 45%),
     align: (x, y) => if (x == 1) {
@@ -366,7 +746,7 @@
   )
 ]
 
-#slide("Allocation (2/7)")[
+#slide("Hoard allocation (2/7)")[
   #grid(
     columns: (55%, 45%),
     align: (x, y) => if (x == 1) {
@@ -391,7 +771,7 @@
   )
 ]
 
-#slide("Allocation (3/7)")[
+#slide("Hoard allocation (3/7)")[
   #grid(
     columns: (55%, 45%),
     align: (x, y) => if (x == 1) {
@@ -417,7 +797,7 @@
   )
 ]
 
-#slide("Allocation (4/7)")[
+#slide("Hoard allocation (4/7)")[
   #grid(
     columns: (55%, 45%),
     align: (x, y) => if (x == 1) {
@@ -447,7 +827,7 @@
   )
 ]
 
-#slide("Allocation (5/7)")[
+#slide("Hoard allocation (5/7)")[
   #grid(
     columns: (55%, 45%),
     align: (x, y) => if (x == 1) {
@@ -480,7 +860,7 @@
   )
 ]
 
-#slide("Allocation (6/7)")[
+#slide("Hoard allocation (6/7)")[
   #grid(
     columns: (55%, 45%),
     align: (x, y) => if (x == 1) {
@@ -514,7 +894,7 @@
   )
 ]
 
-#slide("Allocation (7/7)")[
+#slide("Hoard allocation (7/7)")[
   #grid(
     columns: (55%, 45%),
     align: (x, y) => if (x == 1) {
@@ -550,7 +930,7 @@
   )
 ]
 
-#slide("Free (1/6)")[
+#slide("Hoard free (1/6)")[
   #grid(
     columns: (40%, 60%),
     align: (x, y) => if (x == 0) {
@@ -570,7 +950,7 @@
   )
 ]
 
-#slide("Free (2/6)")[
+#slide("Hoard free (2/6)")[
   #grid(
     columns: (40%, 60%),
     align: (x, y) => if (x == 0) {
@@ -596,7 +976,7 @@
   )
 ]
 
-#slide("Free (3/6)")[
+#slide("Hoard free (3/6)")[
   #grid(
     columns: (40%, 60%),
     align: (x, y) => if (x == 0) {
@@ -623,7 +1003,7 @@
   )
 ]
 
-#slide("Free (4/6)")[
+#slide("Hoard free (4/6)")[
   #grid(
     columns: (40%, 60%),
     align: (x, y) => if (x == 0) {
@@ -653,7 +1033,7 @@
   )
 ]
 
-#slide("Free (5/6)")[
+#slide("Hoard free (5/6)")[
   #grid(
     columns: (40%, 60%),
     align: (x, y) => if (x == 0) {
@@ -685,7 +1065,7 @@
   )
 ]
 
-#slide("Free (6/6)")[
+#slide("Hoard free (6/6)")[
   #grid(
     columns: (40%, 60%),
     align: (x, y) => if (x == 0) {
