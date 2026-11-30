@@ -156,7 +156,7 @@
 
   #align(horizon)[
     #grid(
-      columns: (50%, 50%),
+      columns: (45%, 55%),
       align: (x, y) => {
         if (x == 0) {
           left
@@ -176,7 +176,7 @@
         #qrcode("https://github.com/ConcLab/Docs/releases/download/v1.0/presentation.pdf", width: 6.5em)
         #text(size: 1em)[
           #show link: set text(fill: blue, weight: "bold")
-          You can download a copy of this presentation at
+          You can download a copy of this presentation at:
           #link("https://github.com/ConcLab/Docs/releases/v1.0")
         ]
       ],
