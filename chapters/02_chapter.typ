@@ -51,7 +51,7 @@
   == Allocating from the Active Superblock
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (1/10)])[
   #grid(
     columns: 100%,
     rows: (30%, 70%),
@@ -79,7 +79,11 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (2/10)])[
+  #place(
+    center + horizon,
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
+
   #set align(center)
   #grid(
     rows: (30%, 40%, 300%),
@@ -142,7 +146,7 @@
 ]
 
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (3/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -202,7 +206,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (4/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -252,7 +256,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (5/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -303,7 +307,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (6/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -355,7 +359,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (7/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -388,7 +392,11 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (8/10)])[
+  #place(
+    top + left,
+    dy: 90pt
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -447,7 +455,11 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (9/10)])[
+  #place(
+    top + left,
+    dy: 90pt
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -507,7 +519,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (1/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -550,7 +562,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (2/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -592,7 +604,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (3/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -635,7 +647,11 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (4/8)])[
+  #place(
+    center + horizon,
+    dy: 30pt
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -682,7 +698,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (5/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -744,7 +760,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (6/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -811,7 +827,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (7/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -878,7 +894,12 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (8/8)])[
+  #place(
+    right + horizon,
+    dy: 70pt,
+    dx: -30pt
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -950,7 +971,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (10/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -998,7 +1019,7 @@
   == Allocating from a Partial superblock
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (1/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1031,7 +1052,7 @@
 ]
 
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (2/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1095,7 +1116,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (3/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1160,7 +1181,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (4/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1226,7 +1247,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (5/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1292,7 +1313,11 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (6/11)])[
+  #place(
+    left + horizon,
+    dy: 40pt,
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -1358,7 +1383,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (7/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1420,7 +1445,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (8/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1473,7 +1498,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (9/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1527,7 +1552,10 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (10/11)])[
+  #place(
+    left + bottom,
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -1580,7 +1608,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (11/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1609,7 +1637,7 @@
   == Allocating from a New Superblock
 ]
 
-#slide([Allocating from a new superblock])[
+#slide([Allocating from a new superblock (1/1)])[
   #set align(left)
   #set text(size: 1.4em)
   Allocating from a new superblock involves:
