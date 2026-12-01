@@ -24,23 +24,7 @@
         in this order. If all 3 fail, try again.
     ],
     [
-      #set text(size: 1.3em)
-      ```C
-      void* malloc(sz) {
-        heap = find heap(sz);
-        if (!heap) // Large block
-          Allocate block from OS
-          and return its address.
-        while(1) {
-          addr = MallocFromActive(heap);
-          if (addr) return addr;
-            addr = MallocFromPartial(heap);
-          if (addr) return addr;
-            addr = MallocFromNewSB(heap);
-          if (addr) return addr;
-        }
-      }
-      ```
+      #image("../img/part2/Algo_outline.png")
     ],
   )
 ]
@@ -361,35 +345,82 @@
 
 #slide([Allocating from the Active Superblock (7/10)])[
   #set align(center)
-  #grid(
-    columns: 100%,
-    rows: (30%, 70%),
-    [
       #set align(left)
-      #set text(size: 1.5em)
+      #text(size: 1.5em, weight: "bold")[What happens if we take the last credit? `(oldactive.credits == 0)`]
       // TEXT
-      What happens if we take the last credit?
-      ```C
-        if (oldactive.credits == 0) { // If we took the last credit
-          if (oldanchor.count == 0) // If there are no more free blocks
-            newanchor.state = FULL;
-          else { // If some blocks were freed in the meantime
+      
+      // ```C
+        // if (oldactive.credits == 0) { // If we took the last credit
+          // if (oldanchor.count == 0) // If there are no more free blocks
+            // newanchor.state = FULL;
+          // else { // If some blocks were freed in the meantime
             // Remove the free blocks from the anchor and store
             // them to update the credits later
-            morecredits = min(oldanchor.count,MAXCREDITS);
-            newanchor.count -= morecredits;  
-          }
-        }
-      ```
-    ],
-    [
+            // morecredits = min(oldanchor.count,MAXCREDITS);
+            // newanchor.count -= morecredits;  
+          // }
+        // }
+      // ```
+      #set align(left)
+      #text(size: 1.5em)[If there are no more free blocks (`count == 0`) we set the superblock to FULL]
       #set align(center + horizon)
-      // IMAGES
       #scale(170%)[
-        // DRAW-STATE
-      ]
+        #draw-state(
+          credits: 0,
+          active-target: 0,
+          active-hl: (),
+          entries: (
+            (
+              desc: (
+                label: [Real Anchor],
+                avail: 5,
+                count: 0,
+                state: "F",
+                tag: "112",
+              ),
+              hl-desc: (1, 2,),
+              cells: (),
+            ),
+          ),
+        )
     ]
-  )
+
+    \
+
+      #set align(left)
+      #text(size: 1.5em)[Otherwise, we reserve those block (set count to 0) and save the amount to a variable]
+      #set align(center + horizon)
+      #grid(
+        columns: (30%, 70%),
+        [
+          #set text(size: 1.5em)
+          ```C
+          morecredits = 3
+          ```
+        ],
+        [
+          #scale(170%)[
+            #draw-state(
+              credits: 0,
+              active-target: 0,
+              active-hl: (),
+              entries: (
+                (
+                  desc: (
+                    label: [Real Anchor],
+                    avail: 5,
+                    count: 0,
+                    state: "A",
+                    tag: "112",
+                  ),
+                  hl-desc: (1,),
+                  cells: (),
+                ),
+              ),
+            )
+        ]
+        ],
+      )
 ]
 
 #slide([Allocating from the Active Superblock (8/10)])[
@@ -1023,7 +1054,7 @@
   #set align(center)
   #grid(
     columns: 100%,
-    rows: (25%, 70%),
+    rows: (25%, 40%, 35%),
     [
       #set align(left)
       #text(size: 1.7em, weight: "bold")[STEP 1: try getting a Partial superblock]\
@@ -1031,22 +1062,52 @@
 
     ],
     [
+      #set align(left)
+      #text(size: 1.5em)[Try getting it from the processor heap's `Partial` field first]
       #set align(center + horizon)
-      // IMAGES
-      #scale(150%)[
-        ```C
-        descriptor* HeapGetPartial(heap) {
-          do {
-            // First, try from the threads procheap
-            desc = heap->Partial;
-            // Otherwise, try from the Size Class' Partial list
-            if (desc == NULL)
-              return ListGetPartial(heap->sc);
-          } until CAS(&heap->Partial,desc,NULL);
-          return desc;
-        }
-        ```
+      #scale(170%)[
+        // DRAW-STATE
+        #draw-state(
+          credits: none,
+          active-target: 0,
+          active-label: "           heap->Partial",
+          active-hl: (),
+          entries: (
+            (
+              desc: (
+                label: [New Anchor],
+                avail: 3,
+                count: 1,
+                state: "A",
+                tag: "113",
+              ),
+              cells: (),
+              hl-desc: (),
+              hl-sb: (),
+            ),
+          ),
+        )
       ]
+      
+      // IMAGES
+      // #scale(150%)[
+        // ```C
+        // descriptor* HeapGetPartial(heap) {
+          // do {
+            // First, try from the threads procheap
+            // desc = heap->Partial;
+            // Otherwise, try from the Size Class' Partial list
+            // if (desc == NULL)
+              // return ListGetPartial(heap->sc);
+          // } until CAS(&heap->Partial,desc,NULL);
+          // return desc;
+        // }
+        // ```
+      // ]
+    ],
+    [
+      #set align(left + horizon)
+      #text(size: 1.5em)[Otherwise, get it from the Size Class' `PartialList`. If this fails too, the allocation fails]
     ]
   )
 ]
