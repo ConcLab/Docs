@@ -41,8 +41,8 @@
     rows: (30%, 70%),
     [
       #set align(left)
-      #text(size: 1.7em, weight: "bold")[STEP 1: Reserve a block]
-      #set text(size: 1.4em)
+      #text(size: 1.5em, weight: "bold")[STEP 1: Reserve a block]
+      #set text(size: 1.3em)
       // TEXT
       - First, the current *Active* section of the Processor Heap is copied
         - If *null*, no Active superblock is present, abort
@@ -1700,7 +1700,7 @@
 
 #slide([Allocating from a new superblock (1/1)])[
   #set align(left)
-  #set text(size: 1.4em)
+  #set text(size: 1.3em)
   Allocating from a new superblock involves:
   + Allocating the descriptor and superblock given the
     information from the `procheap`'s size class
