@@ -24,23 +24,7 @@
         in this order. If all 3 fail, try again.
     ],
     [
-      #set text(size: 1.3em)
-      ```C
-      void* malloc(sz) {
-        heap = find heap(sz);
-        if (!heap) // Large block
-          Allocate block from OS
-          and return its address.
-        while(1) {
-          addr = MallocFromActive(heap);
-          if (addr) return addr;
-            addr = MallocFromPartial(heap);
-          if (addr) return addr;
-            addr = MallocFromNewSB(heap);
-          if (addr) return addr;
-        }
-      }
-      ```
+      #image("../img/part2/Algo_outline.png")
     ],
   )
 ]
@@ -51,7 +35,7 @@
   == Allocating from the Active Superblock
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (1/10)])[
   #grid(
     columns: 100%,
     rows: (30%, 70%),
@@ -79,7 +63,11 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (2/10)])[
+  #place(
+    center + horizon,
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
+
   #set align(center)
   #grid(
     rows: (30%, 40%, 300%),
@@ -142,7 +130,7 @@
 ]
 
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (3/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -202,7 +190,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (4/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -252,7 +240,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (5/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -303,7 +291,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (6/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -355,40 +343,91 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (7/10)])[
   #set align(center)
-  #grid(
-    columns: 100%,
-    rows: (30%, 70%),
-    [
       #set align(left)
-      #set text(size: 1.5em)
+      #text(size: 1.5em, weight: "bold")[What happens if we take the last credit? `(oldactive.credits == 0)`]
       // TEXT
-      What happens if we take the last credit?
-      ```C
-        if (oldactive.credits == 0) { // If we took the last credit
-          if (oldanchor.count == 0) // If there are no more free blocks
-            newanchor.state = FULL;
-          else { // If some blocks were freed in the meantime
+      
+      // ```C
+        // if (oldactive.credits == 0) { // If we took the last credit
+          // if (oldanchor.count == 0) // If there are no more free blocks
+            // newanchor.state = FULL;
+          // else { // If some blocks were freed in the meantime
             // Remove the free blocks from the anchor and store
             // them to update the credits later
-            morecredits = min(oldanchor.count,MAXCREDITS);
-            newanchor.count -= morecredits;  
-          }
-        }
-      ```
-    ],
-    [
+            // morecredits = min(oldanchor.count,MAXCREDITS);
+            // newanchor.count -= morecredits;  
+          // }
+        // }
+      // ```
+      #set align(left)
+      #text(size: 1.5em)[If there are no more free blocks (`count == 0`) we set the superblock to FULL]
       #set align(center + horizon)
-      // IMAGES
       #scale(170%)[
-        // DRAW-STATE
-      ]
+        #draw-state(
+          credits: 0,
+          active-target: 0,
+          active-hl: (),
+          entries: (
+            (
+              desc: (
+                label: [Real Anchor],
+                avail: 5,
+                count: 0,
+                state: "F",
+                tag: "112",
+              ),
+              hl-desc: (1, 2,),
+              cells: (),
+            ),
+          ),
+        )
     ]
-  )
+
+    \
+
+      #set align(left)
+      #text(size: 1.5em)[Otherwise, we reserve those block (set count to 0) and save the amount to a variable]
+      #set align(center + horizon)
+      #grid(
+        columns: (30%, 70%),
+        [
+          #set text(size: 1.5em)
+          ```C
+          morecredits = 3
+          ```
+        ],
+        [
+          #scale(170%)[
+            #draw-state(
+              credits: 0,
+              active-target: 0,
+              active-hl: (),
+              entries: (
+                (
+                  desc: (
+                    label: [Real Anchor],
+                    avail: 5,
+                    count: 0,
+                    state: "A",
+                    tag: "112",
+                  ),
+                  hl-desc: (1,),
+                  cells: (),
+                ),
+              ),
+            )
+        ]
+        ],
+      )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (8/10)])[
+  #place(
+    top + left,
+    dy: 90pt
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -447,7 +486,11 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (9/10)])[
+  #place(
+    top + left,
+    dy: 90pt
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -507,7 +550,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (1/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -550,7 +593,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (2/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -592,7 +635,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (3/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -635,7 +678,11 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (4/8)])[
+  #place(
+    center + horizon,
+    dy: 30pt
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -682,7 +729,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (5/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -744,7 +791,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (6/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -811,7 +858,7 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (7/8)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -878,7 +925,12 @@
   )
 ]
 
-#slide([Updating the Active])[
+#slide([Updating the Active (8/8)])[
+  #place(
+    right + horizon,
+    dy: 70pt,
+    dx: -30pt
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -950,7 +1002,7 @@
   )
 ]
 
-#slide([Allocating from the Active Superblock])[
+#slide([Allocating from the Active Superblock (10/10)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -998,11 +1050,11 @@
   == Allocating from a Partial superblock
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (1/11)])[
   #set align(center)
   #grid(
     columns: 100%,
-    rows: (25%, 70%),
+    rows: (25%, 40%, 35%),
     [
       #set align(left)
       #text(size: 1.7em, weight: "bold")[STEP 1: try getting a Partial superblock]\
@@ -1010,28 +1062,58 @@
 
     ],
     [
+      #set align(left)
+      #text(size: 1.5em)[Try getting it from the processor heap's `Partial` field first]
       #set align(center + horizon)
-      // IMAGES
-      #scale(150%)[
-        ```C
-        descriptor* HeapGetPartial(heap) {
-          do {
-            // First, try from the threads procheap
-            desc = heap->Partial;
-            // Otherwise, try from the Size Class' Partial list
-            if (desc == NULL)
-              return ListGetPartial(heap->sc);
-          } until CAS(&heap->Partial,desc,NULL);
-          return desc;
-        }
-        ```
+      #scale(170%)[
+        // DRAW-STATE
+        #draw-state(
+          credits: none,
+          active-target: 0,
+          active-label: "           heap->Partial",
+          active-hl: (),
+          entries: (
+            (
+              desc: (
+                label: [New Anchor],
+                avail: 3,
+                count: 1,
+                state: "A",
+                tag: "113",
+              ),
+              cells: (),
+              hl-desc: (),
+              hl-sb: (),
+            ),
+          ),
+        )
       ]
+      
+      // IMAGES
+      // #scale(150%)[
+        // ```C
+        // descriptor* HeapGetPartial(heap) {
+          // do {
+            // First, try from the threads procheap
+            // desc = heap->Partial;
+            // Otherwise, try from the Size Class' Partial list
+            // if (desc == NULL)
+              // return ListGetPartial(heap->sc);
+          // } until CAS(&heap->Partial,desc,NULL);
+          // return desc;
+        // }
+        // ```
+      // ]
+    ],
+    [
+      #set align(left + horizon)
+      #text(size: 1.5em)[Otherwise, get it from the Size Class' `PartialList`. If this fails too, the allocation fails]
     ]
   )
 ]
 
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (2/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1095,7 +1177,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (3/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1160,7 +1242,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (4/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1226,7 +1308,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (5/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1292,7 +1374,11 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (6/11)])[
+  #place(
+    left + horizon,
+    dy: 40pt,
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -1358,7 +1444,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (7/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1420,7 +1506,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (8/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1473,7 +1559,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (9/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1527,7 +1613,10 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (10/11)])[
+  #place(
+    left + bottom,
+  )[ #image("../img/part2/free-CAS.drawio.svg", width: 20%) ]
   #set align(center)
   #grid(
     columns: 100%,
@@ -1580,7 +1669,7 @@
   )
 ]
 
-#slide([Allocating from a Partial superblock])[
+#slide([Allocating from a Partial superblock (11/11)])[
   #set align(center)
   #grid(
     columns: 100%,
@@ -1609,7 +1698,7 @@
   == Allocating from a New Superblock
 ]
 
-#slide([Allocating from a new superblock])[
+#slide([Allocating from a new superblock (1/1)])[
   #set align(left)
   #set text(size: 1.3em)
   Allocating from a new superblock involves:

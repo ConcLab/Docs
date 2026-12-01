@@ -7,8 +7,7 @@
 ]
 
 
-#slide([Performance of the new algorithm])[
-
+#slide([Performance of the new algorithm (1/5)])[
   #set text(size: 1.2em)
   We want to see how well it does in different \ circumstances:
   #grid(
@@ -36,7 +35,7 @@
 ]
 
 
-#slide([Performance of the new algorithm])[
+#slide([Performance of the new algorithm (2/5)])[
   #set align(left)
   #set text(size: 1.4em)
   Speedup under regular allocation patterns (blocks of the
@@ -62,7 +61,7 @@
   )
 ]
 
-#slide([Performance of the new algorithm])[
+#slide([Performance of the new algorithm (3/5)])[
   #set align(left)
   #set text(size: 1.4em)
   Speedup under irregular allocation patterns (blocks of
@@ -74,7 +73,7 @@
   )
 ]
 
-#slide([Performance of the new algorithm])[
+#slide([Performance of the new algorithm (4/5)])[
   #set align(left)
   #set text(size: 1.4em)
   Speedup under conditions that may cause false sharing (two
@@ -87,7 +86,7 @@
   )
 ]
 
-#slide([Performance of the new algorithm])[
+#slide([Performance of the new algorithm (5/5)])[
   #set align(left)
   #set text(size: 1.4em)
   Speedup in a producer-consumer workload (a thread allocates
