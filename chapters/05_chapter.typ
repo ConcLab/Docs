@@ -1052,7 +1052,7 @@
           - *Update* u#sub("i") -= block_size
           - *Update* u of the superblock
         + *Check* if superblock needs to go on global Heap
-          - If already there. ignore
+          - If already then ignore
     ],
     [
       #v(50%)
@@ -1084,7 +1084,7 @@
           - *Update* u#sub("i") -= block_size
           - *Update* u of the superblock
         + *Check* if superblock needs to go on global Heap
-          - If already there. ignore
+          - If already then ignore
         + *Free* the lock
     ],
     [
