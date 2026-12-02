@@ -173,11 +173,11 @@
         - #link(label("extra"))[Additional material]
       ],
       [
-        #qrcode("https://github.com/ConcLab/Docs/releases/download/v1.0/presentation.pdf", width: 6.5em)
+        #qrcode("https://firestoat3.github.io/pages/labs.html", width: 6.8em)
         #text(size: 1em)[
           #show link: set text(fill: blue, weight: "bold")
           You can download a copy of this presentation at:
-          #link("https://github.com/ConcLab/Docs/releases/v1.0")
+          #link("https://firestoat3.github.io/pages/labs.html")
         ]
       ],
     )
@@ -795,7 +795,7 @@
         #v(50%)
         #figure(
           caption: "Allocator structures - Superblocks",
-          image("../img/part1/fig1.svg", width: 60%),
+          image("../img/part1/fig1.svg", width: 63%),
         )
         #v(50%)
       ],
@@ -830,7 +830,7 @@
         #v(50%)
         #figure(
           caption: "Allocator structures - Blocks",
-          image("../img/part1/fig2.svg", width: 80%),
+          image("../img/part1/heapSuperblockBlock.svg", width: 85%),
         )
         #v(50%)
       ],
@@ -866,7 +866,7 @@
         #v(50%)
         #figure(
           caption: "Allocator structures - Size classes",
-          image("../img/part1/fig3.svg", width: 95%),
+          image("../img/part1/heapSuperblockSizeclass.svg", width: 100%),
         )
         #v(50%)
       ],
@@ -1155,7 +1155,7 @@
           kind: image,
           caption: "Size Class details",
           [
-            #image("../img/part1/sizeclass.svg")
+            #image("../img/part1/sizeclass.svg", width: 60%)
           ],
         )
         #v(50%)
@@ -1189,17 +1189,9 @@
         #v(50%)
         #figure(
           kind: image,
-          caption: "Size class and Processor Heap details",
+          caption: "Processor Heap details",
           [
-            #grid(
-              columns: (50%, 50%),
-              [
-                #image("../img/part1/sizeclass.svg")
-              ],
-              [
-                #image("../img/part1/ProcHeap.svg", width: 110%)
-              ],
-            )
+            #image("../img/part1/ProcessHeap.svg", width: 90%)
           ],
         )
         #v(50%)
@@ -1239,21 +1231,9 @@
         #v(50%)
         #figure(
           kind: image,
-          caption: [Size class, Processor Heap and Superblock Descriptor \ details],
+          caption: [Superblock Descriptor details],
           [
-            #grid(
-              columns: (50%, 50%),
-              [
-                #image("../img/part1/sizeclass.svg")
-              ],
-              [
-                #image("../img/part1/ProcHeap.svg", width: 110%)
-              ],
-              grid.cell(colspan: 2)[
-                #v(1em)
-                #image("../img/part1/Descriptor.svg")
-              ],
-            )
+            #image("../img/part1/Descriptor.svg", width: 100%)
           ],
         )
         #v(50%)

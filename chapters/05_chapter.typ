@@ -51,7 +51,7 @@
 
 #slide("Retrieving descriptors (1/4)")[
   #grid(
-    columns: (45%, 55%),
+    columns: (40%, 60%),
     inset: 0.5em,
     align: (x, y) => {
       if (x == 1) {
@@ -69,7 +69,7 @@
       #v(50%)
       #figure(
         caption: "Retrieving descriptors - DescAvail",
-        image("../img/part3/free-DescAvail.drawio.svg", width: 110%),
+        image("../img/part3/free-DescAvail.drawio.svg", width: 107%),
       )
       #v(50%)
     ],
@@ -78,8 +78,8 @@
 
 #slide("Retrieving descriptors (2/4)")[
   #grid(
-    columns: (45%, 55%),
-    inset: 0.5em,
+    columns: (40%, 60%),
+    inset: 0.3em,
     align: (x, y) => {
       if (x == 1) {
         center + horizon
@@ -97,7 +97,7 @@
       #v(50%)
       #figure(
         caption: "Retrieving descriptors - Descriptor retrieval",
-        image("../img/part3/free-CopyDesc.drawio.svg", width: 110%),
+        image("../img/part3/free-CopyDesc.drawio.svg", width: 103.8%),
       )
       #v(50%)
     ],
@@ -106,8 +106,8 @@
 
 #slide("Retrieving descriptors (3/4)")[
   #grid(
-    columns: (45%, 55%),
-    inset: 0.5em,
+    columns: (40%, 60%),
+    inset: 0.3em,
     align: (x, y) => {
       if (x == 1) {
         center + horizon
@@ -128,7 +128,7 @@
       #v(50%)
       #figure(
         caption: "Retrieving descriptors - DescAvail overwrite",
-        image("../img/part3/free-CAS_DescAvail.drawio.svg", width: 109%),
+        image("../img/part3/free-CAS_DescAvail.drawio.svg", width: 102.3%),
       )
       #v(50%)
     ],
@@ -137,8 +137,8 @@
 
 #slide("Retrieving descriptors (4/4)")[
   #grid(
-    columns: (45%, 55%),
-    inset: 0.5em,
+    columns: (40%, 60%),
+    inset: 0.3em,
     align: (x, y) => {
       if (x == 1) {
         center + horizon
@@ -160,7 +160,7 @@
       #v(50%)
       #figure(
         caption: "Retrieving descriptors - Final result of Desc retrieval",
-        image("../img/part3/free-DescAvail_Final.drawio.svg", width: 110%),
+        image("../img/part3/free-DescAvail_Final.drawio.svg", width: 106%),
       )
       #v(50%)
     ],
@@ -191,7 +191,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc structures - Arenas",
-        image("../img/part5/ptmalloc-Arena.drawio.svg"),
+        image("../img/part5/ptmalloc-Arena.drawio.svg", width: 65%),
       )
       #v(50%)
     ],
@@ -222,7 +222,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc structures - Arena attributes",
-        image("../img/part5/ptmalloc-Arena-attrib.drawio.svg"),
+        image("../img/part5/ptmalloc-Arena-attrib.drawio.svg", width: 65%),
       )
       #v(50%)
     ],
@@ -256,7 +256,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc structures - Thread TSD",
-        image("../img/part5/ptmalloc-tsd.drawio.svg"),
+        image("../img/part5/ptmalloc-tsd.drawio.svg", width: 95%),
       )
       #v(50%)
     ],
@@ -277,7 +277,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc allocation - Fining an Arena",
-        image("../img/part5/ptmalloc-unlocked-arena.drawio.svg"),
+        image("../img/part5/ptmalloc-unlocked-arena.drawio.svg", width: 95%),
       )
       #v(50%)
     ],
@@ -304,7 +304,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc allocation - Acquiring lock",
-        image("../img/part5/ptmalloc-lock.drawio.svg"),
+        image("../img/part5/ptmalloc-lock.drawio.svg", width: 95%),
       )
       #v(50%)
     ],
@@ -331,7 +331,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc allocation - Allocating a chunk",
-        image("../img/part5/ptmalloc-allocate.drawio.svg"),
+        image("../img/part5/ptmalloc-allocate.drawio.svg", width: 95%),
       )
       #v(50%)
     ],
@@ -359,7 +359,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc allocation - Releasing lock",
-        image("../img/part5/ptmalloc-release.drawio.svg"),
+        image("../img/part5/ptmalloc-release.drawio.svg", width: 95%),
       )
       #v(50%)
     ],
@@ -388,7 +388,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc allocation - Releasing lock",
-        image("../img/part5/ptmalloc-release.drawio.svg"),
+        image("../img/part5/ptmalloc-release.drawio.svg", width: 95%),
       )
       #v(50%)
     ],
@@ -425,7 +425,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc free - Locating Arena",
-        image("../img/part5/ptmalloc-free-arena.drawio.svg"),
+        image("../img/part5/ptmalloc-free-arena.drawio.svg", width: 102%),
       )
       #v(50%)
     ],
@@ -451,7 +451,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc free - Acquiring lock",
-        image("../img/part5/ptmalloc-free-acquire-lock.drawio.svg"),
+        image("../img/part5/ptmalloc-free-acquire-lock.drawio.svg", width: 102%),
       )
       #v(50%)
     ],
@@ -478,7 +478,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc free - Deallocating chunk",
-        image("../img/part5/ptmalloc-free-deallocate.drawio.svg"),
+        image("../img/part5/ptmalloc-free-deallocate.drawio.svg", width: 102%),
       )
       #v(50%)
     ],
@@ -508,7 +508,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc free - Releasing lock",
-        image("../img/part5/ptmalloc-free-release-lock.drawio.svg"),
+        image("../img/part5/ptmalloc-free-release-lock.drawio.svg", width: 102%),
       )
       #v(50%)
     ],
@@ -530,7 +530,7 @@
       #v(50%)
       #figure(
         caption: "ptmalloc structures - Arena attributes",
-        image("../img/part5/ptmalloc-Arena-attrib.drawio.svg"),
+        image("../img/part5/ptmalloc-Arena-attrib.drawio.svg", width: 60%),
       )
       #v(50%)
     ],
@@ -575,7 +575,7 @@
       #v(50%)
       #figure(
         caption: "Hoard structures - Heap division",
-        image("../img/part5/Hoard_Block.drawio.svg"),
+        image("../img/part5/Hoard_Block.drawio.svg", width: 110%),
       )
       #v(50%)
     ],
@@ -645,7 +645,7 @@
       #v(50%)
       #figure(
         caption: "Hoard structures - Global Heap",
-        image("../img/part5/Hoard_Global_Heap.drawio.svg"),
+        image("../img/part5/Hoard_Global_Heap.drawio.svg", width: 90%),
       )
       #v(50%)
     ],
@@ -682,7 +682,7 @@
       #v(50%)
       #figure(
         caption: "Hoard structures - Process Heap metrics",
-        image("../img/part5/Hoard_Final_Structures.drawio.svg"),
+        image("../img/part5/Hoard_Final_Structures.drawio.svg", width: 90%),
       )
       #v(50%)
     ],
@@ -720,7 +720,7 @@
       #v(50%)
       #figure(
         caption: "Hoard structures - Superblock metrics",
-        image("../img/part5/Hoard_Structure_u_superblocks.drawio.svg", width: 110%),
+        image("../img/part5/Hoard_Structure_u_superblocks.drawio.svg", width: 85%),
       )
       #v(50%)
     ],
@@ -783,7 +783,7 @@
       #v(50%)
       #figure(
         caption: "Hoard allocation - Acquiring lock",
-        image("../img/part5/Hoard_Acquire_Lock.drawio.svg"),
+        image("../img/part5/Hoard_Acquire_Lock.drawio.svg", width: 80%),
       )
       #v(50%)
     ],
@@ -809,7 +809,7 @@
       #v(50%)
       #figure(
         caption: "Hoard allocation - Transfering a superblock",
-        image("../img/part5/Hoard_New_Superblock.drawio.svg"),
+        image("../img/part5/Hoard_New_Superblock.drawio.svg",width: 78%),
       )
       #v(50%)
     ],
@@ -839,7 +839,7 @@
       #v(50%)
       #figure(
         caption: "Hoard allocation - Block allocation",
-        image("../img/part5/Hoard_Alloc.drawio.svg"),
+        image("../img/part5/Hoard_Alloc.drawio.svg", width: 70.2%),
       )
       #v(50%)
     ],
@@ -872,7 +872,7 @@
       #v(50%)
       #figure(
         caption: "Hoard allocation - Releasing lock",
-        image("../img/part5/Hoard_Unlock.drawio.svg"),
+        image("../img/part5/Hoard_Unlock.drawio.svg", width: 78%),
       )
       #v(50%)
     ],
@@ -906,7 +906,7 @@
       #v(50%)
       #figure(
         caption: "Hoard allocation - Pointer structure",
-        image("../img/part5/Hoard_Pointer.drawio.svg"),
+        image("../img/part5/Hoard_Pointer.drawio.svg", width: 60%),
       )
       #v(50%)
     ],
@@ -969,7 +969,7 @@
       #v(50%)
       #figure(
         caption: "Hoard free - Recovering superblock",
-        image("../img/part5/Hoard_free_superblock.drawio.svg"),
+        image("../img/part5/Hoard_free_superblock.drawio.svg", width: 48%),
       )
       #v(50%)
     ],
@@ -996,7 +996,7 @@
       #v(50%)
       #figure(
         caption: "Hoard free - Acquiring lock",
-        image("../img/part5/Hoard_free_lock_processor_heap.drawio.svg"),
+        image("../img/part5/Hoard_free_lock_processor_heap.drawio.svg", width: 71%),
       )
       #v(50%)
     ],
@@ -1026,7 +1026,7 @@
       #v(50%)
       #figure(
         caption: "Hoard free - Deallocation",
-        image("../img/part5/Hoard_free_update_u.drawio.svg"),
+        image("../img/part5/Hoard_free_update_u.drawio.svg",width: 80.6%),
       )
       #v(50%)
     ],
@@ -1058,7 +1058,7 @@
       #v(50%)
       #figure(
         caption: "Hoard free - Move to global Heap check",
-        image("../img/part5/Hoard_free_no_move.drawio.svg"),
+        image("../img/part5/Hoard_free_no_move.drawio.svg",width: 70%),
       )
       #v(50%)
     ],
@@ -1091,7 +1091,7 @@
       #v(50%)
       #figure(
         caption: "Hoard free - Releasing lock",
-        image("../img/part5/Hoard_free_unlock.drawio.svg"),
+        image("../img/part5/Hoard_free_unlock.drawio.svg", width: 40.3%),
       )
       #v(50%)
     ],
@@ -1110,7 +1110,7 @@
       #v(50%)
       #figure(
         caption: "Hoard structures - Global Heap",
-        image("../img/part5/Hoard_Global_Heap.drawio.svg"),
+        image("../img/part5/Hoard_Global_Heap.drawio.svg", width: 90%),
       )
       #v(50%)
     ],
@@ -1149,7 +1149,7 @@
 
   *License*
 
-  This presentation, created for *educational purposes*, explained the various topics, but rights of the original material goes to their respective owners.
+  This presentation, created for *educational purposes*, explained the various topics, but rights of the original material is of their respective owners.
 
   Where applicable, the materials contained in this presentation are released under the #link("https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt")[CC BY-NC-SA 4.0] license.
 ]

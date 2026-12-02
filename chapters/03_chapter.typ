@@ -75,7 +75,7 @@
     [
       #figure(
         caption: "Free algorithm - Anchor copy",
-        image("../img/part3/free-Anchor_recovered.drawio.svg", width: 110%),
+        image("../img/part3/free-Anchor_recovered.drawio.svg", width: 117%),
       )
     ],
     [
@@ -101,7 +101,7 @@
     [
       #figure(
         caption: "Free algorithm - current block index retrieval",
-        image("../img/part3/free-Avail_mod.drawio.svg", width: 115%),
+        image("../img/part3/free-Avail_mod.drawio.svg", width: 118%),
       )
     ],
     [
@@ -129,7 +129,7 @@
     [
       #figure(
         caption: "Free algorithm - Current state retrieval",
-        image("../img/part3/free-State_check.drawio.svg", width: 115%),
+        image("../img/part3/free-State_check.drawio.svg", width: 118%),
       )
     ],
     [
@@ -160,7 +160,7 @@
     [
       #figure(
         caption: "Free algorithm - Count incrementation",
-        image("../img/part3/free-Increment_avail.drawio.svg", width: 115%),
+        image("../img/part3/free-Increment_avail.drawio.svg", width: 118%),
       )
     ],
     [
@@ -192,7 +192,7 @@
     [
       #figure(
         caption: "Free algorithm - Anchor overwrite",
-        image("../img/part3/free-CAS_Anchor.drawio.svg", width: 115%),
+        image("../img/part3/free-CAS_Anchor.drawio.svg", width: 115.5%),
       )
     ],
     [
@@ -226,7 +226,7 @@
     [
       #figure(
         caption: "Free algorithm - Empty Superblock check",
-        image("../img/part3/free-CAS_Empty.drawio.svg", width: 111%),
+        image("../img/part3/free-CAS_Empty.drawio.svg", width: 112%),
       )
     ],
     [
@@ -302,7 +302,7 @@
       #v(50%)
       #figure(
         caption: "Partial list problem - Example",
-        image("../img/part3/free-free_empty.drawio.svg"),
+        image("../img/part3/free-free_empty.drawio.svg", width: 95%),
       )
       #v(50%)
     ],
@@ -332,7 +332,7 @@
       #v(50%)
       #figure(
         caption: "Partial list problem - Solution",
-        image("../img/part3/free-free_empty_cleaned.drawio.svg", width: 90%),
+        image("../img/part3/free-free_empty_cleaned.drawio.svg", width: 91.3%),
       )
       #v(50%)
     ],
