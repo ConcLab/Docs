@@ -46,7 +46,7 @@ jobs:
         - name: Recover PDF files
           uses: actions/download-artifact@v8
           with:
-            name: compiled
+            name: presentation.pdf
             path: ./compiled
         - name: Release
           uses: softprops/action-gh-release@v3
