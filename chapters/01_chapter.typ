@@ -544,7 +544,7 @@
     },
     [
       #set text(size: 1.1em)
-      - The standard implementation of malloc is, \ in many systems, *not thread-safe*
+      - The standard implementation of malloc has, in many systems, a lazy solution
         - A _beautiful_ *lock* is acquired upon malloc \
           invocation
     ],
