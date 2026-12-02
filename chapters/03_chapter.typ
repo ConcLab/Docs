@@ -129,7 +129,7 @@
     [
       #figure(
         caption: "Free algorithm - Current state retrieval",
-        image("../img/part3/free-State_check.drawio.svg", width: 118%),
+        image("../img/part3/free-State_check.drawio.svg", width: 115%),
       )
     ],
     [
@@ -173,7 +173,7 @@
       + *State* checked:
         - *Full* reverts to *Partial*
         - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
-      + Superblock still *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
+      + Superblock is *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
     ],
   )
 ]
@@ -205,7 +205,7 @@
       + *State* checked:
         - *Full* reverts to *Partial*
         - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
-      + Superblock still *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
+      + Superblock is *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
       + *CAS*: write the new Anchor
         - If *not successful*, repeat from point 2
     ],
@@ -239,7 +239,7 @@
       + *State* checked:
         - *Full* reverts to *Partial*
         - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
-      + Superblock still *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
+      + Superblock is *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
       + *CAS*: write the new Anchor
         - If *not successful*, repeat from point 2
       + *Check* new status:
@@ -262,7 +262,7 @@
     [
       #figure(
         caption: "Free algorithm - Full Superblock check",
-        image("../img/part3/free-CAS_Full.drawio.svg", width: 108%),
+        image("../img/part3/free-CAS_Full.drawio.svg", width: 99.5%),
       )
     ],
     [
@@ -270,7 +270,7 @@
       + *State* checked:
         - *Full* reverts to *Partial*
         - *Partial*, check if *Empty* // If non-assigned blocks = maxcount -1 (-1 is the current block being freed)
-      + Superblock still *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
+      + Superblock is *Partial* $arrow.r$ *number_free_blocks* (*count*) incremented by one
       + *CAS*: write the new Anchor
         - If *not successful*, repeat from point 2
       + *Check* new status:
