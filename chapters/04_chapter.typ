@@ -29,7 +29,7 @@
       - How well it performs under a common real-world workload
     ],
     [
-      #image("../img/part1/mdi--format-list-bulleted-square.svg", width: 40%)
+      #image("../img/Benchmarks/Producer-consumer 1000.png", width: 90%)
     ],
   )
 ]
@@ -95,7 +95,7 @@
 
   #set align(center + horizon)
   #figure(
-    image("../img/Benchmarks/Producer-consumer 1000.png", height: 65%),
+    image("../img/Benchmarks/Producer-consumer 750.png", height: 65%),
     caption: [_Producer-consumer_],
   )
 ]

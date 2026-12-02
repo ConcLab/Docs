@@ -1012,8 +1012,9 @@
       #set text(size: 1.6em)
       \
 
-      Finally, we return the addresses of the allocated block
-      and the descriptor // TODO: CHECK IF CORRECT
+      Finally, we return the address of the allocated block
+      and a header that includes the address of the descriptor
+      among other information
     ],
     [
       #set align(center + horizon)
@@ -1687,7 +1688,7 @@
 
       \
       In any case, we return the address of the popped block
-      plus the address of the descriptor. // TODO: CHECK IF CORRECT
+      plus the header.
     ],
   )
 ]
@@ -1701,17 +1702,32 @@
 #slide([Allocating from a new superblock (1/1)])[
   #set align(left)
   #set text(size: 1.3em)
-  Allocating from a new superblock involves:
-  + Allocating the descriptor and superblock given the
-    information from the `procheap`'s size class
-  + Set the anchor's next available block to 1 so that 0 is
-    reserved and the state to `ACTIVE`
-  + Do a *CAS*, checking if the active superblock is still
-    null and trying to install this new one as active
-    // TODO: CHECK IF CORRECT
-    - If successful, return the addresses of block 0 and the `desc`
-    - If it fails, then someone else has installed a new
-      active block. Free the new block and return NULL.
+
+  #grid(
+    columns: (60%, 50%),
+    align: (x, y) => {
+      if (x == 0) {
+        left + top
+      } else {
+        center + horizon
+      }
+    },
+    [
+      Allocating from a new superblock involves:
+      + Allocating the descriptor and superblock given the
+        information from the `procheap`'s size class
+      + Set the anchor's next available block to 1 so that 0 is
+        reserved and the state to `ACTIVE`
+      + Do a *CAS*, checking if the active superblock is still
+        null and trying to install this new one as active
+        - If successful, return the addresses of block 0 and the header
+        - If it fails, then someone else has installed a new
+          active block. Free the new block and return NULL.
+    ],
+    [
+      #image("../img/part1/sizeclass.svg", width: 55%)
+    ]
+  )
 ]
 
 // #######################################
