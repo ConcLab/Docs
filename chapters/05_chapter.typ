@@ -407,7 +407,7 @@
   )
 ]
 
-#slide("ptmalloc free (1/z)")[
+#slide("ptmalloc free (1/4)")[
   #grid(
     columns: (40%, 60%),
     align: (x, y) => {
@@ -809,7 +809,7 @@
       #v(50%)
       #figure(
         caption: "Hoard allocation - Transfering a superblock",
-        image("../img/part5/Hoard_New_Superblock.drawio.svg",width: 78%),
+        image("../img/part5/Hoard_New_Superblock.drawio.svg", width: 78%),
       )
       #v(50%)
     ],
@@ -1026,7 +1026,7 @@
       #v(50%)
       #figure(
         caption: "Hoard free - Deallocation",
-        image("../img/part5/Hoard_free_update_u.drawio.svg",width: 80.6%),
+        image("../img/part5/Hoard_free_update_u.drawio.svg", width: 80.6%),
       )
       #v(50%)
     ],
@@ -1058,7 +1058,7 @@
       #v(50%)
       #figure(
         caption: "Hoard free - Move to global Heap check",
-        image("../img/part5/Hoard_free_no_move.drawio.svg",width: 70%),
+        image("../img/part5/Hoard_free_no_move.drawio.svg", width: 70%),
       )
       #v(50%)
     ],
