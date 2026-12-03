@@ -1317,7 +1317,7 @@
     [
       #set align(left)
       #set text(size: 1.4em)
-      Set the new state to either Active or Empty, depending on whether or not we have extra credits
+      Set the new state to either Active or Full, depending on whether or not we have extra credits
       ```C
         morecredits = 3 // > 0 so Active
       ```
